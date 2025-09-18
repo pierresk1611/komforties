@@ -112,8 +112,11 @@
   
   <hr>
   
-  <form action="https://komforties.system-na-miru.cz/action" method="post" id="order_form" onSubmit="return recaptcha_generate('order_form');">
+ <form id="order-form" method="post">
   <input type="hidden" name="module" value="order">
+  <input type="hidden" name="make" value="save_order">
+  <input type="hidden" name="recaptcha" value="">
+    <input type="hidden" name="module" value="order">
   <input type="hidden" name="make" value="save_order">
   <input type="hidden" name="recaptcha" value="">
   
@@ -1783,5 +1786,28 @@
 							</div>
 						</div>
 					</div>
+	  <script>
+const API_URL = 'http://komforties.liveblog365.com/order.php';
+
+const form = document.querySelector('#order-form');
+if (form) {
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    try {
+      const res = await fetch(API_URL, { method: 'POST', body: fd });
+      const data = await res.json();
+      if (data.ok) {
+        alert('Objednávka odoslaná. Ďakujeme!');
+        form.reset();
+      } else {
+        alert('Chyba: ' + (data.error || 'Neznáma chyba'));
+      }
+    } catch (err) {
+      alert('Problém s pripojením: ' + err.message);
+    }
+  });
+}
+</script>
   </body>
 </html>
