@@ -1,0 +1,67 @@
+/* CSS Document */
+.form {
+	display:flex;
+	gap:20px;
+	flex-wrap:wrap;
+}
+
+.form.narrow {
+	max-width:800px;
+	margin:auto;
+}
+
+.form .form_subcontent {
+	width:100%;
+	display:flex;
+	gap:20px;
+	flex-wrap:wrap;
+}
+
+.form .form_item {
+	width:100%;
+}
+
+.form .form_item.w_50 {
+	width:calc((100% - 20px) / 2);
+}
+
+.form .form_item.w_33 {
+	width:calc((100% - 40px) / 3);
+}
+
+.form .form_item.w_25 {
+	width:calc((100% - 60px) / 4);
+}
+
+.form .form_item.w_66 {
+	width:calc((((100% - 40px) / 3) * 2) + 20px);
+}
+
+.form .sep {
+	width:100%;
+}
+
+.form .sep.h_10 {height:10px;}
+.form .sep.h_20 {height:20px;}
+
+.form .form_item.for_button {
+	align-items:center;
+}
+
+.form .form_item.for_button .button {
+	max-width:400px;
+	margin:auto;
+}
+
+.form p.info {
+	font-size:16px;
+	color:var(--main_brown);
+}
+
+.form h3 {
+	color:var(--main_brown);
+	font-size:20px;
+	width:100%;
+	font-weight:600;
+	text-align:left;
+}

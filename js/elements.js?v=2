@@ -1,0 +1,60 @@
+// JavaScript Document
+$(document).ready(function(){
+	init_check_with_subcontent();
+	init_selector();
+});
+
+function init_check_with_subcontent()
+{
+	$('.check_with_subcontent:not(.init_done)').each(function(){
+		$(this).find('input[type="checkbox"],input[type="radio"]').bind('change',function(){
+			$(this).closest('.check_with_subcontent').find('.for_check_subcontent').animate({
+				height:(($(this).is(':checked'))?(($(this).closest('.check_with_subcontent').find('.for_check_subcontent').data('row_count')*35)+20):(0))
+			});
+		});
+		
+		$(this).addClass('init_done');
+	});
+}
+
+function update_checked_check_container(checkbox)
+{
+	$('input[name="'+$(checkbox).attr('name')+'"]').closest('.check_container').removeClass('checked');
+	$(checkbox).closest('.check_container').toggleClass('checked',$(checkbox).is(':checked'));
+}
+
+function init_selector()
+{
+	$('.selector:not(.init_done) .option').each(function(){
+		$(this).bind('click',function(){
+			act_selector=$(this).closest('.selector');
+			act_selector.children('.selector_info').find('.selector_info_text_selected').children('strong').html($(this).find('strong').html());
+			act_selector.children('.selector_info').find('.selector_info_text_selected').children('.price_info').html($(this).find('.price_info').html());
+			
+			act_selector.find('select').val($(this).data('value')).change();
+			
+			act_selector.children('.selector_info').click();
+		});
+	});
+
+	$('.selector:not(.init_done)').each(function(){
+		$(this).children('.selector_info').bind('click',function(){
+			if ($(this).parent().hasClass('opened'))
+			{
+				$(this).next('.for_options').animate({
+					height:0
+				});
+			}
+			else
+			{
+				$(this).next('.for_options').animate({
+					height:($(this).next('.for_options').children('.options').outerHeight()+15)
+				});
+			}
+			
+			$(this).parent().toggleClass('opened');
+		});
+		
+		$(this).addClass('init_done');
+	});
+}

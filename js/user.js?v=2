@@ -1,0 +1,89 @@
+// JavaScript Document
+var login_email;
+var login_password;
+var act_login_type='';
+function login_user(email_input_id,password_input_id,keep_login,login_type)
+{
+	login_email=$('#'+email_input_id).val();
+	login_password=$('#'+password_input_id).val();
+	login_keep_login=(($('#'+keep_login).is(':checked'))?('Y'):('N'));
+	act_login_type=login_type;
+	
+	if (!validate_form('login_form_subcontent'))
+	{
+		return false;
+	}
+	
+	grecaptcha.execute('6LeoPZ0rAAAAAIMBUJYDCprsUo3F0CYknqc7E3ZT', {action: 'submit'}).then(function(token) {
+		form_data= new FormData();
+		form_data.append('module','user');
+		form_data.append('make','ajax_login_user');
+		form_data.append('login_email',login_email);
+		form_data.append('login_password',login_password);
+		form_data.append('login_keep_login',login_keep_login);
+		form_data.append('recaptcha',token);
+			
+		$.ajax({
+			url: '/action',
+			type: 'POST',
+			data: form_data,
+			processData: false,
+			contentType: false,
+			async: false,
+		    success: function(data){
+		    	if (data.result=='1')
+		    	{
+		    		$('#login_err').hide();
+		    		$('#l_login_err').hide();
+		    		$('#user_data_form_content').html(data.user_data_form_content);
+		    		$('#login_form_content').html(data.login_form_content);
+		    		
+		    		if (act_login_type=='lightbox')
+					{
+						hide_lightbox('lb_email_registered_info');
+						$('#l_login_password').val('');
+					} 
+		    	}
+		    	else
+		    	{
+		    		if (act_login_type=='form')
+		    		{
+		    			$('#login_err').show();
+		    		}
+		    		else
+		    		{
+		    			$('#l_login_err').show();
+		    		}
+		    	}
+	    	}
+		});
+	});
+}
+
+function logout_user()
+{
+	$.getJSON('/action/?module=user&make=ajax_logout_user', function(data) {
+		$('#user_data_form_content').html(data.user_data_form_content);
+		$('#login_form_content').html(data.login_form_content);
+  	});
+  	
+  	return false;
+}
+
+function check_email_registered(email)
+{
+	$.getJSON('/action/?module=user&make=ajax_check_email_registered&email='+email, function(data) {
+		if (data.registered_email!='0')
+		{
+			show_lightbox('lb_email_registered_info');
+			$('#save_user_agree_box').hide();
+			$('#save_user_agree_box input[type="checkbox"]').prop('checked',false);
+		}
+		else
+		{
+			$('#save_user_agree_box').show();
+		}
+  	});
+  	
+  	return false;
+}

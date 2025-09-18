@@ -1,0 +1,66 @@
+// JavaScript Document
+
+var lightbox_can_hide=true;
+var lightbox_show=null;
+var lightbox_show_stack=new Array();
+
+function show_lightbox(id)
+{
+	/*$(document).keydown(function(e) {
+	    if (e.keyCode == 27) {
+	        hide_lightbox();
+	    }
+    	});*/
+    
+	if ($(window).height()<$(document).height())
+	{
+		$('div.lightbox#'+id).height($(document).height())
+	}
+	else
+	{
+		$('div.lightbox#'+id).height($(window).height());
+	}
+	//$('div.lightbox#'+id).width($(window).width());
+	//$('div.lightbox#'+id).fadeIn('normal');
+	$('div.lightbox#'+id).show();
+	lightbox_show=id;
+	
+	//alert(window.innerHeight);
+	var top=$(window).scrollTop()+Math.round((window.innerHeight-$('div.lightbox#'+id+' div.inner').height())/2);
+	if (top<0)
+		top=0;
+	
+	$('div.lightbox#'+id+' div.inner').css('top',top);
+	$('div.lightbox#'+id+' div.inner').css('left',$(window).scrollLeft()+Math.round(($(window).width()-$('div.lightbox#'+id+' div.inner').width())/2));
+	
+	lightbox_show_stack.push(id);
+	
+	$('.for_header, .for_footer, .content, .for_summary').addClass('blur');
+}
+
+function hide_lightbox()
+{	
+	if ((typeof dont_hide_lightbox == 'undefined') || (!dont_hide_lightbox))
+	{
+		$('div.lightbox#'+lightbox_show).hide();
+		lightbox_show_stack.pop();
+		if (lightbox_show_stack.length)
+		{
+			lightbox_show=lightbox_show_stack[lightbox_show_stack.length-1];
+		}
+		else
+		{
+			lightbox_show=null;
+			$(document).unbind('keydown');
+		}
+	}
+	
+	$('.for_header, .for_footer, .content, .for_summary').removeClass('blur');
+}
+
+function switch_to_lightbox(lightbox_id)
+{
+	$('#'+lightbox_show).hide();
+	show_lightbox(lightbox_id);
+	return false;
+}

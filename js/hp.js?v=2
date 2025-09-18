@@ -1,0 +1,452 @@
+// JavaScript Document
+var act_can_repeat='Y';
+var act_preffered_select='Y';
+function select_service_group_v1(element,service_group_id,can_repeat)
+{
+	$('.for_boxes .box').removeClass('selected');
+	$(element).addClass('selected');
+	
+	$('#main_data_setting').show();
+	
+	$('.service_content').hide();
+	$('#service_content_'+service_group_id).show();
+	
+	act_can_repeat=can_repeat;
+	$('#for_repeat_content').toggle(can_repeat=='Y');
+	
+	$('#selected_service_group_id').val(service_group_id);
+	
+	recalculate_service_price();
+	
+	scroll_to('main_data_setting');		
+	
+	return false;
+}
+
+function select_service_group(element,service_group_code,service_group_id,can_repeat,preffered_select)
+{
+	$('.for_boxes .box').removeClass('selected');
+	$(element).addClass('selected');
+	
+	$('#main_data_setting').show();
+	
+	$('.service_content').hide();
+	$('#service_content_'+service_group_code).show();
+	
+	act_can_repeat=can_repeat;
+	$('#for_repeat_content').toggle(can_repeat=='Y');
+	
+	act_preffered_select=preffered_select;
+	$('#for_preferred_select').toggle(preffered_select=='Y');
+	
+	$('#selected_service_group_id').val(service_group_id);
+	
+	recalculate_service_price();
+	
+	scroll_to('main_data_setting');		
+	
+	return false;
+}
+
+function update_service_content_season_show(service_group_id)
+{
+	$('.service_content_season').hide();
+	$('.service_content_'+service_group_id).show();
+	$('#selected_service_group_id').val(service_group_id);
+	
+	recalculate_service_price();
+}
+
+function update_main_service_content_show(checkbox,service_group_id,service_id)
+{
+	$('#service_content_'+service_group_id+' .main_service_content').hide();
+
+	return update_counter_show(checkbox,'main_service_content_'+service_group_id+'_'+service_id);
+}
+
+function update_service_count_show(checkbox,service_group_id,service_id)
+{
+	return update_counter_show(checkbox,'service_count_'+service_group_id+'_'+service_id);
+}
+
+function update_add_service_count_show(checkbox,service_group_id,service_id,add_service_id)
+{
+	return update_counter_show(checkbox,'add_service_count_'+service_group_id+'_'+service_id+'_'+add_service_id);
+}
+
+function update_counter_show(checkbox,element_id)
+{
+	if (($(checkbox).data('has_counter')=='Y') || ($(checkbox).attr('type')=='radio'))
+	{
+		$('#'+element_id).toggle($(checkbox).is(':checked'));
+	}
+	
+	recalculate_service_price();
+	
+	return false;
+}
+
+function update_add_service_content_show(selector,service_id)
+{
+	$('#add_service_content_'+service_id).toggle($(selector).val()!=0);
+}
+
+var service_ids=new Array();
+var service_hour_count=0;
+
+function recalculate_service_price()
+{
+	service_price=0;
+	service_hours=0;
+	service_group_id=$('#selected_service_group_id').val();
+	service_ids=[];
+	
+	$('.service_content_'+service_group_id+' select').each(function(){
+		act_value=$(this).val();
+		if (act_value!=0)
+		{
+			service_price+=$(this).children('option[value="'+act_value+'"]').data('price');
+			service_hours+=$(this).children('option[value="'+act_value+'"]').data('hours');
+			service_ids.push($(this).data('service_id'));
+		}
+	});
+	
+	if ((act_can_repeat=='Y') && ($('#checkbox_repeat_service').is(':checked')))
+	{
+		repeat_period_id=$('#select_repeat_setting').val();
+		discount_percent=$('#select_repeat_setting option[value="'+repeat_period_id+'"]').data('discount_percent');
+		
+		service_price=Math.round(service_price*((100-discount_percent)/100));
+	}
+	
+	$('.service_content_'+service_group_id+' input[type="checkbox"]:checked').each(function(){
+		$(this).closest('.form_item ').find('.for_check_value').each(function(){
+			service_price+=$(this).data('price')*$(this).val();
+			service_hours+=$(this).data('hours')*$(this).val();			
+		});
+		service_ids.push($(this).val());
+	});
+	
+	if (service_price!=0 && (location_confirm=='')) //potvrzeni, ze je uzivatel z Prahy
+	{
+		show_lightbox('lb_location_confirm');
+	}
+	
+	$('#service_price_summary .price').html(number_format(service_price,'.', '.', ' ')+' Kč');
+	$('#service_price_summary .hours').html(service_hours+' '+((service_hours==1)?('hodina'):((service_hours<5)?('hodiny'):('hodin'))));
+	
+	if (service_price>0)
+	{
+		$('#price_summary').slideDown();
+		$('body').addClass('with_summary');
+	}
+	else
+	{
+		$('#price_summary').slideUp();
+		$('body').removeClass('with_summary');
+	}		
+	
+	$('#service_termin_setting').toggle(service_price!=0);
+	$('#continue_to_2_button').toggle(service_price!=0);
+	
+	get_employee_select_list(service_ids);
+	
+	if (service_price==0)
+	{
+		clear_date_select();
+	}
+	else if (($('#selected_service_date').val()!='') && (service_hour_count!=service_hours))
+	{
+		clear_date_select();
+		show_lightbox('lb_clear_date_select_info');
+	}
+	
+	service_hour_count=service_hours;
+
+	return false;
+}
+
+function recalculate_service_price_v1()
+{
+	service_price=0;
+	service_hours=0;
+	service_group_id=$('#selected_service_group_id').val();
+	service_ids=[];
+	$('#service_content_'+service_group_id+' input.selected_service_id').each(function(){
+		if ($(this).attr('type')=='hidden' || $(this).is(':checked'))
+		{		
+			service_id=$(this).val();
+			if ($(this).attr('type')=='checkbox')
+			{
+				service_ids.push($(this).val());
+				
+				if ($(this).data('has_counter')=='Y')
+				{
+					add_service_price=parseFloat($(this).data('price'))*parseInt($('#service_count_'+service_group_id+'_'+service_id).find('input').val());
+					add_service_hours=parseFloat($(this).data('hours'))*parseInt($('#service_count_'+service_group_id+'_'+service_id).find('input').val());
+				}
+				else
+				{
+					add_service_price=$(this).data('price');
+					add_service_hours=$(this).data('hours');
+				}
+				
+				service_price+=parseFloat(add_service_price);
+				service_hours+=parseFloat(add_service_hours);
+			}
+			else if ($('#service_content_'+service_group_id+' #variant_select_'+service_id).length)
+			{
+				service_ids.push(service_id);
+			
+				option_value=$('#service_content_'+service_group_id+' #variant_select_'+service_id).val()
+				service_price+=parseFloat($('#variant_select_'+service_id+' option[value="'+option_value+'"]').data('price'));
+				service_hours+=parseFloat($('#variant_select_'+service_id+' option[value="'+option_value+'"]').data('hours'));
+			}
+			
+			if ((act_can_repeat=='Y') && ($('#checkbox_repeat_service').is(':checked')))
+			{
+				repeat_period_id=$('#select_repeat_setting').val();
+				discount_percent=$('#select_repeat_setting option[value="'+repeat_period_id+'"]').data('discount_percent');
+				
+				service_price=Math.round(service_price*((100-discount_percent)/100));
+			}
+			
+			if ((!$('#service_content_'+service_group_id+' #variant_select_'+service_id).length) || ($('#service_content_'+service_group_id+' #variant_select_'+service_id).val()!='0'))
+			{				
+				$('#service_content_'+service_group_id+' .add_service_checkbox_'+service_id+':checked').each(function(){
+					service_ids.push($(this).val());
+	
+					if ($(this).data('has_counter')=='Y')
+					{
+						add_service_price=parseFloat($(this).data('price'))*parseInt($(this).parent().next().find('input').val());
+						add_service_hours=parseFloat($(this).data('hours'))*parseInt($(this).parent().next().find('input').val());
+					}
+					else
+					{
+						add_service_price=$(this).data('price');
+						add_service_hours=$(this).data('hours');
+					}
+					service_price+=parseFloat(add_service_price);
+					service_hours+=parseFloat(add_service_hours);
+				});
+			}
+			
+			
+		}
+	});
+	
+	service_ids.sort();
+	
+	if (service_price!=0 && (location_confirm=='')) //potvrzeni, ze je uzivatel z Prahy
+	{
+		show_lightbox('lb_location_confirm');
+	}
+	
+	$('#service_price_summary .price').html(number_format(service_price,'.', '.', ' ')+' Kč');
+	$('#service_price_summary .hours').html(service_hours+' '+((service_hours==1)?('hodina'):((service_hours<5)?('hodiny'):('hodin'))));
+	
+	if (service_price>0)
+	{
+		$('#price_summary').slideDown();
+		$('body').addClass('with_summary');
+	}
+	else
+	{
+		$('#price_summary').slideUp();
+		$('body').removeClass('with_summary');
+	}		
+	
+	$('#service_termin_setting').toggle(service_price!=0);
+	$('#continue_to_2_button').toggle(service_price!=0);
+	
+	get_employee_select_list(service_ids);
+	
+	if (service_price==0)
+	{
+		clear_date_select();
+	}
+	else if (($('#selected_service_date').val()!='') && (service_hour_count!=service_hours))
+	{
+		clear_date_select();
+		show_lightbox('lb_clear_date_select_info');
+	}
+	
+	service_hour_count=service_hours;
+
+	return false;
+}
+
+function get_employee_select_list(service_ids)
+{
+	act_value=(($('#preferred_employee_selector').length)?($('#preferred_employee_selector').val()):(0)); 
+
+	$.getJSON('/action/?module=service&make=ajax_get_employee_select_list&service_ids='+service_ids.join(',')+'&selected_employee_id='+act_value, function(data) {
+		$('#preferred_employee_selector_content').removeClass('init_done').html(data.content);
+		init_selector();
+	});
+}
+
+function update_repeat_setting_show(checkbox)
+{
+	$('#repeat_setting').toggle($(checkbox).is(':checked'));
+	recalculate_service_price();
+}
+
+function save_location_confirm(set_location_confirm)
+{
+	location_confirm=set_location_confirm;
+	$.cookie("cookie_location_confirm", set_location_confirm, {domain:cookie_domain, path:'/'});
+	hide_lightbox();
+}
+
+function show_date_select_lightbox()
+{
+	//some_clicked=false;
+	update_date_select_content(act_week_year,1);
+	
+	show_lightbox('lb_date_select');
+}
+
+var act_week_year='';
+var hlp_week_year='';
+var some_clicked=false;
+function update_date_select_content(week_year)
+{
+	$.getJSON('/action/?module=service&make=ajax_get_date_select&week_year='+week_year+'&hours='+service_hour_count+'&employee_id='+$('#preferred_employee_selector').val()+'&service_ids='+service_ids.join(','), function(data) {
+		$('#date_select_main_content').html(data.content);	
+		
+		$('#date_select_main_content td.able:not(.no_checkable), #date_select_main_content td.filled:not(.no_checkable)').each(function(){
+		
+			$(this).bind('mouseover',function(){
+										$(this).addClass('hover');	
+										$(this).nextAll('td').slice(0,(service_hour_count*2)-1).addClass('hover');	
+										});
+										
+			$(this).bind('mouseout',function(){	
+										$(this).removeClass('hover');
+										$(this).nextAll('td').slice(0,(service_hour_count*2)-1).removeClass('hover');	
+										});
+										
+			$(this).bind('click',function(){	
+										$('#date_select_main_content td').removeClass('selected').removeClass('clicked');									
+										$(this).addClass('selected').addClass('clicked');
+										$(this).nextAll('td').slice(0,(service_hour_count*2)-1).addClass('selected');
+										
+										$('#preferred_employee_no_able').toggle($('#date_select_main_content td.selected.same_preferred').length>0);
+										});													
+		});
+		
+		hlp_week_year=data.week_year;
+		
+		if (some_clicked)
+		{
+			$('#date_select_main_content td[data-date="'+$('#selected_service_date').val()+'"][data-time="'+$('#selected_service_time').val()+'"]').click();
+		}
+	});
+	
+	return false;
+}
+
+function save_date_select()
+{
+	$('#selected_service_date').val($('#date_select_main_content td.clicked').data('date'));
+	$('#selected_service_time').val($('#date_select_main_content td.clicked').data('time'));
+	$('#selected_date_desc').html($('#date_select_main_content td.clicked').data('desc'));
+	act_week_year=hlp_week_year;
+	some_clicked=true;
+	
+	$('#contact_form_setting').show();
+	$('#continue_to_3_button').show();
+	
+	hide_lightbox();
+}
+
+function clear_date_select()
+{
+	act_week_year='';
+	some_clicked=false;
+	$('#selected_service_date').val('');
+	$('#selected_service_time').val('');
+	$('#selected_date_desc').html('');
+	
+	$('#contact_form_setting').hide();
+	$('#continue_to_3_button').hide();
+}
+
+function update_invoice_address_form(checkbox)
+{
+	if ($(checkbox).is(':checked'))
+	{
+		$('#invoice_address_form').slideUp('fast');
+		$('#invoice_address_form .input_text').addClass('v_hide');
+	}
+	else
+	{
+		$('#invoice_address_form').slideDown('fast');
+		$('#invoice_address_form .input_text').removeClass('v_hide');
+		
+		hide_type=$('input[name="i_invoice_type"]:not(:checked)').val();
+		$('#invoice_address_form #invoice_for_'+hide_type+' .input_text').addClass('v_hide');
+	}
+}
+
+function update_save_password_form(checkbox)
+{
+	if ($(checkbox).is(':checked'))
+	{
+		$('#set_password_form').slideDown('fast');
+		$('#set_password_form .input_text').removeClass('v_hide');
+	}
+	else
+	{
+		$('#set_password_form').slideUp('fast');
+		$('#set_password_form .input_text').addClass('v_hide');
+	}
+}
+
+function check_location_zip_code(input)
+{
+	zip_code=$(input).val().replaceAll(/\s/g,'');
+	var filter = /^1([1-9]{1})([0-9]{3})$/;
+	if (!(filter.test(zip_code)))
+	{
+		show_lightbox('lb_location_zip_code_fail');
+	}
+}
+
+function repare_location_zip_code()
+{
+	$('#location_zip_code').val('').focus();
+
+	hide_lightbox();
+}
+
+function update_invoice_address_form_type(type)
+{
+	$('.special_invoice_form').hide();
+	$('.special_invoice_form .input_text').addClass('v_hide');
+	
+	$('#invoice_for_'+type).show();
+	$('#invoice_for_'+type+' .input_text').removeClass('v_hide');
+}
+
+function update_login_form_show(checkbox)
+{
+	if ($(checkbox).is(':checked'))
+	{
+		$('#login_form_subcontent').slideDown('fast');
+		$('#login_form_subcontent .input_text').removeClass('v_hide');
+	}
+	else
+	{
+		$('#login_form_subcontent').slideUp('fast');
+		$('#login_form_subcontent .input_text').addClass('v_hide');
+	}
+}
+
+function update_date_select_help_show()
+{
+	$('#date_select_help').slideToggle('fast');
+	
+	return false;
+}

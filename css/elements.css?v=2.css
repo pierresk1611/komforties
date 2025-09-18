@@ -1,0 +1,522 @@
+.content_elements {
+	border:1px solid var(--borders);
+	width:400px;
+	padding:20px;
+	margin:20px;
+}
+
+.content_elements .element {
+	padding-bottom:20px;
+}
+
+.button {
+	display:block;
+	height:50px;
+	line-height:50px;
+	text-align:center;
+	font-family: "Inter", sans-serif;
+	color:var(--white);
+	width:calc(100% - 50px);
+	min-width:200px;
+	border-radius:10px;
+	background:var(--main_brown);
+	text-decoration:none;
+	font-weight:800;
+	font-size:18px;
+	cursor:pointer;
+	padding-left:25px;
+	padding-right:25px;
+}
+
+input.button {
+	width:100%;
+	min-width:250px;
+}
+
+.button.green {
+	background:var(--main_green);
+}
+
+.button.light {
+	height:48px;
+	line-height:48px;
+	border:1px solid var(--main_brown);
+	color:var(--main_brown);
+	background:transparent;
+	padding-left:24px;
+	padding-right:24px;
+}
+
+input.button.light {
+	height:50px;
+	line-height:50px;
+}
+
+.input_label {
+	display:block;
+	text-align:left;
+	font-family: "Inter", sans-serif;
+	color:var(--main_gray);
+	font-weight:400;
+	height:22px;
+	line-height:22px;
+	font-size:14px;
+}
+
+.input_text {
+	height:50px;
+	line-height:50px;
+	background:var(--white);
+	display:block;
+	width:calc(100% - 32px);
+	border-radius:5px;
+	border:1px solid var(--borders);
+	padding-left:15px;
+	padding-right:15px;
+	/*min-width:218px;*/
+	font-family: "Inter", sans-serif;
+	color:var(--main_gray);
+	font-weight:400;
+	font-size:16px;
+	text-align:left;
+}
+
+.input_text.v_err {
+	border:2px solid var(--main_red);
+	padding-left:14px;
+	padding-right:14px;
+	height:48px;
+	line-height:48px;
+	background:var(--red_light);
+	color:var(--main_red);
+}
+
+select.input_text {
+	width:100%;
+}
+
+textarea.input_text {
+	resize: none;
+	height:60px;
+	line-height:20px;
+	padding-top:15px;
+	padding-bottom:15px;
+}
+
+textarea.input_text.v_err {
+	padding-top:14px;
+	padding-bottom:14px;
+	height:60px;
+	line-height:20px;
+}
+
+.check_container {
+	border-radius:10px;
+	width:calc(100% - 32px);
+	border:1px solid var(--borders);
+	background:var(--gray_light);
+	height:48px;
+	padding-left:15px;
+	padding-right:15px;
+}
+
+.check_container.checked {
+	background:var(--white);
+}
+
+.check_with_subcontent {
+	position:relative;
+	min-height:15px;
+	padding-top:35px;
+}
+
+.check_with_subcontent .check_container {
+	position:absolute;
+	z-index:5;
+	left:0;
+	top:0;
+}
+
+.check_with_subcontent .for_check_subcontent {
+	position:relative;
+	z-index:2;
+	height:0;
+	overflow:hidden;
+}
+
+.check_with_subcontent .check_subcontent {
+	position:absolute;
+	z-index:2;
+	background:var(--white);
+	border:1px solid var(--borders);
+	border-top:0;
+	border-bottom-left-radius:10px;
+	border-bottom-right-radius:10px;
+	padding:20px 5px 0 15px;
+	font-family: "Inter", sans-serif;
+	color:var(--main_gray);
+	font-weight:300;
+	width:calc(100% - 22px);
+	left:0;
+	bottom:0;
+}
+
+.check_with_subcontent .check_subcontent .check_label {
+	display:block;
+	float:left;
+	font-size:16px;
+	text-align:left;
+	line-height:28px;
+	height:28px;
+	width:calc(100% - 85px);
+}
+
+.check_with_subcontent .check_subcontent .check_label.width_select {
+	width:calc(100% - 170px);
+}
+
+.check_with_subcontent .check_subcontent .check_text {
+	height:28px;
+	width:58px;
+	border-radius:5px;
+	border:1px solid var(--borders);
+	text-align:right;
+	font-size:16px;
+	font-weight:700;
+	font-family: "Inter", sans-serif;
+	color:var(--main_gray);
+	display:block;
+	float:right;
+	padding-left:10px;
+	padding-right:7px;
+}
+
+.check_with_subcontent .check_subcontent select.check_text {
+	width:160px;
+	font-size:14px;
+	font-weight:500;
+}
+
+.check_container .check_label {
+	display:block;
+	float:left;
+	font-family: "Inter", sans-serif;
+	color:var(--main_brown);
+	font-size:18px;
+	text-align:left;
+	line-height:48px;
+	height:48px;
+	width:calc(100% - 35px);
+	font-weight:400;
+	cursor:pointer;
+}
+
+.check_container .check_label strong {
+	font-weight:600;
+}
+
+.check_container .check_label .price_info {
+	font-weight:300;
+}
+
+.check_container input[type="checkbox"],
+.check_container input[type="radio"] {
+	-webkit-appearance: none;
+	border-radius: 0;
+	display:block;
+	width:22px;
+	height:22px;
+	margin-top:13px;
+	background:transparent;
+	border:2px solid #9baf9c;
+	float:right;
+	border-radius:25px;
+	cursor:pointer;
+	position:relative;
+}
+
+.check_container input[type="checkbox"]:checked,
+.check_container input[type="radio"]:checked {
+	border-color:var(--main_green);
+	background:var(--white);
+}
+
+.check_container input[type="checkbox"]:checked:before {
+	content:'';
+	position:absolute;
+	display:block;
+	width:21px;
+	height:17px;
+	left:2px;
+	top:-2px;
+	background:url('../design/checkbox.svg') center center no-repeat;
+	background-size:21px auto;
+}
+
+.check_container input[type="radio"]:checked:before {
+	content:'';
+	position:absolute;
+	display:block;
+	width:12px;
+	height:12px;
+	border-radius:7px;
+	background:var(--main_green);
+	left:3px;
+	top:3px;
+}
+
+.selector {
+	position:relative;
+	min-height:35px;
+	padding-top:35px;
+}
+
+.selector .selector_info {
+	border-radius:10px;
+	width:calc(100% - 32px);
+	border:1px solid var(--borders);
+	background:var(--gray_light);
+	height:68px;
+	padding-left:15px;
+	padding-right:15px;
+	position:absolute;
+	left:0;
+	top:0;
+	z-index:5;
+	cursor:pointer;
+}
+
+.selector .selector_info select {
+	display:none;
+}
+
+.selector .selector_info:before {
+	content:'';
+	width:20px;
+	height:24px;
+	position:absolute;
+	right:15px;
+	top:22px;
+	background:url('../design/selector_triangle.svg') center center no-repeat;
+	background-size:16px auto;
+	transform: rotate(180deg);
+	
+	transition: all .3s;
+}
+
+.selector.opened .selector_info:before {
+	transform: rotate(0);
+}
+
+.selector .selector_info .selector_info_text {
+	width:calc(100% - 35px);
+	float:left;
+	text-align:left;
+	font-family: "Inter", sans-serif;
+	padding-top:13px;
+}
+
+.selector .selector_info .selector_info_text .selector_info_text_label {
+	color:var(--main_gray);
+	font-size:14px;
+	line-height:18px;
+}
+
+.selector .selector_info .selector_info_text .selector_info_text_selected {
+	color:var(--main_brown);
+	font-size:18px;
+	line-height:26px;
+	height:26px;
+	font-weight:400;
+}
+
+.selector .selector_info .selector_info_text .selector_info_text_selected strong {
+	font-weight:600;
+}
+
+.selector .selector_info .selector_info_text .selector_info_text_selected .price_info {
+	font-weight:300;
+}
+
+.selector .selector_info .selector_info_text .selector_info_text_selected .price_info .star {
+	display:inline-block;
+	width:21px;
+	vertical-align:top;
+	padding-top:1px;
+}
+
+.selector .for_options {
+	position: relative;
+    z-index: 2;
+    /*height:200px;*/
+    overflow:hidden;
+}
+
+.selector .for_options .options {
+	position: absolute;
+    z-index: 2;
+    background: var(--white);
+    border: 1px solid var(--borders);
+    border-top: 0;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    padding: 20px 15px 5px 15px;
+    font-family: "Inter", sans-serif;
+    color: var(--main_gray);
+    font-weight: 300;
+    width: calc(100% - 32px);
+    left: 0;
+    bottom: 0;
+}
+
+.selector .for_options .options .option {
+	border-top:1px solid var(--borders);
+	padding:10px;
+	font-family: "Inter", sans-serif;
+    color: var(--main_gray);
+    font-weight:400;
+    font-size:14px;
+    line-height:20px;
+    cursor:pointer;
+}
+
+.selector .for_options .options .option:first-child {
+	border-top:0;
+}
+
+.selector .for_options .options .option .left_content {
+	float:left;
+	width:66%;
+	text-align:left;
+}
+
+.selector .for_options .options .option .right_content {
+	float:right;
+	width:33%;
+	text-align:right;
+}
+
+.selector .for_options .options .option strong {
+	font-weight:600;
+}
+
+.selector .for_options .options .option .price_info {
+	font-weight:300;
+}
+
+.selector .for_options .options .option .price_info .star {
+	display:inline-block;
+	width:17px;
+	vertical-align:top;
+	padding-top:1px;
+}
+
+.agree_box {
+	width:100%;
+	text-align:left;
+	padding-bottom:15px;	
+}
+
+.agree_box input {
+	-webkit-appearance: none;
+    border-radius: 0;
+    display: block;
+    width: 22px;
+    height: 22px;
+    background: transparent;
+    border: 2px solid #9baf9c;
+    float: left;
+    border-radius: 25px;
+    cursor: pointer;
+    position: relative;
+    margin-right:8px;
+}
+
+.agree_box.v_err input {
+	background: var(--red_light);
+	border-color:var(--main_red);
+}
+
+.agree_box input:checked {
+	border-color:var(--main_green);
+	background:var(--white);
+}
+
+.agree_box input:checked:before {
+	content:'';
+	position:absolute;
+	display:block;
+	width:21px;
+	height:17px;
+	left:2px;
+	top:-2px;
+	background:url('../design/checkbox.svg') center center no-repeat;
+	background-size:21px auto;
+}
+
+.agree_box p {
+	font-size:16px;
+	font-family: "Inter", sans-serif;
+    color: var(--main_gray);
+    float:left;
+    width:calc(100% - 30px);
+    line-height:22px;
+    padding-bottom:5px;
+}
+
+.agree_box.v_err p {
+	color:var(--main_red);
+	font-weight:500;
+}
+
+.agree_box p a {
+	color: var(--main_green);
+}
+
+.agree_box.v_err p a {
+	color: var(--main_red);
+}
+
+.button.inline,
+.input_text.inline {
+	display:inline-block;
+}
+
+input[type="text"][readonly="readonly"],
+input[type="password"][readonly="readonly"] {
+	background:#f3f3f3;
+}
+
+input::-webkit-input-placeholder,
+textarea::-webkit-input-placeholder { /* WebKit browsers */
+    color:#d3d7d8;
+}
+input:-moz-placeholder,
+textarea:-moz-placeholder { /* Mozilla Firefox 4 to 18 */
+   color:#d3d7d8;
+}
+input::-moz-placeholder,
+textarea::-moz-placeholder { /* Mozilla Firefox 19+ */
+   color:#d3d7d8;
+}
+input:-ms-input-placeholder,
+textarea:-ms-input-placeholder { /* Internet Explorer 10+ */
+   color:#d3d7d8;
+}
+
+input.v_err::-webkit-input-placeholder,
+textarea.v_err::-webkit-input-placeholder { /* WebKit browsers */
+    color:#dd8f8a;
+}
+input.v_err:-moz-placeholder,
+textarea.v_err:-moz-placeholder { /* Mozilla Firefox 4 to 18 */
+   color:#dd8f8a;
+}
+input.v_err::-moz-placeholder,
+textarea.v_err::-moz-placeholder { /* Mozilla Firefox 19+ */
+   color:#dd8f8a;
+}
+input.v_err:-ms-input-placeholder,
+textarea.v_err:-ms-input-placeholder { /* Internet Explorer 10+ */
+   color:#dd8f8a;
+}

@@ -1,0 +1,21 @@
+/* CSS Document */
+@media screen and (max-width: 740px) {
+	body {}
+	
+	.form .form_item.w_50 {
+		width:100%;
+	}
+	
+}
+
+@media screen and (max-width: 540px) {
+	body {}
+	
+	.form .form_item.w_66 {
+		width:100%;
+	}
+	
+	.form .form_item.w_33 {
+		width:100%;
+	}
+}

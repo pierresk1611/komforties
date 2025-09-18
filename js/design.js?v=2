@@ -1,0 +1,54 @@
+// JavaScript Document
+$(document).ready(function(){
+	$(window).bind('scroll',function(){
+		$('.for_header').toggleClass('scrolled',($(window).scrollTop()>0));
+	});
+});
+
+var act_scroll_callback=null;
+function scroll_to(element_id,offset,callback)
+{
+	if (typeof offset == 'undefined')
+	{
+		offset=90;
+	}
+	top_position=($('#'+element_id).offset().top-offset);
+	act_scroll_callback=callback;
+
+	$('html,body').animate({
+			scrollTop: top_position
+			}, 500, function() {
+				$('html,body').stop(true);
+				
+				if (typeof act_scroll_callback==='function')
+				{
+					act_scroll_callback();
+					act_scroll_callback=null;
+				} 
+			}
+			);
+			
+	return false;
+}
+
+function number_format(nStr, inD, outD, sep)
+{
+	nStr += '';
+	var dpos = nStr.indexOf(inD);
+	var nStrEnd = '';
+	if (dpos != -1) {
+		nStrEnd = outD + nStr.substring(dpos + 1, nStr.length);
+		nStr = nStr.substring(0, dpos);
+	}
+	var rgx = /(\d+)(\d{3})/;
+	while (rgx.test(nStr)) {
+		nStr = nStr.replace(rgx, '$1' + sep + '$2');
+	}
+	return nStr + nStrEnd;
+}
+
+function update_mobile_menu_show()
+{
+	$('#mobile_menu').toggleClass('close');
+	$('#main_menu').slideToggle('fast');
+}

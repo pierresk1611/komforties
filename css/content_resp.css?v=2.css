@@ -1,0 +1,33 @@
+/* CSS Document */
+@media screen and (max-width: 640px) {
+	body {}
+	
+	.content.inner .contact_left {
+		float:none;
+		width:100%;
+	}
+	
+	.content.inner .contact_left p {
+		float:left;
+		width:50%;
+		text-align:center;
+	}
+	
+	.content.inner .contact_right {
+		float:none;
+		width:100%;
+		padding-left:0;
+		border-left:0;
+		border-top:1px solid var(--borders);
+		padding-top:20px;
+	}
+}
+
+@media screen and (max-width: 440px) {
+	body {}
+	
+	.content.inner .contact_left p {
+		float:none;
+		width:100%;
+	}
+}

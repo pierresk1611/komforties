@@ -1,0 +1,1787 @@
+<!DOCTYPE HTML>
+<html>
+  <head>
+  
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width">
+
+<meta name="robots" content="index,follow">
+
+<link rel="stylesheet" type="text/css" href="css/main.css%3Fv=2.css">
+<link rel="stylesheet" type="text/css" href="css/elements.css%3Fv=2.css">
+<link rel="stylesheet" type="text/css" href="css/form.css%3Fv=2.css">
+<link rel="stylesheet" type="text/css" href="css/lightbox.css%3Fv=2.css">
+ 
+ 
+	    	<link rel="stylesheet" type="text/css" href="css/homepage.css%3Fv=2.css">
+     
+	    	<link rel="stylesheet" type="text/css" href="css/date_select.css%3Fv=2.css">
+    <link rel="stylesheet" type="text/css" href="css/main_resp.css%3Fv=2.css">
+<link rel="stylesheet" type="text/css" href="css/form_resp.css%3Fv=2.css">
+<link rel="stylesheet" type="text/css" href="css/lightbox_resp.css%3Fv=2.css">
+ 
+ 
+	    	<link rel="stylesheet" type="text/css" href="css/homepage_resp.css%3Fv=2.css">
+     
+	    	<link rel="stylesheet" type="text/css" href="css/date_select_resp.css%3Fv=2.css">
+    <script language="javascript" type="text/javascript" src="js/jquery.js%3Fv=2"></script>
+<script language="javascript" type="text/javascript" src="js/elements.js%3Fv=2"></script>
+<script language="javascript" type="text/javascript" src="js/design.js%3Fv=2"></script>
+<script language="javascript" type="text/javascript" src="js/jquery.cookie.js%3Fv=2"></script>
+<script language="javascript" type="text/javascript" src="js/lightbox.js%3Fv=2"></script>
+ 
+ 
+	    	<script language="javascript" type="text/javascript" src="js/hp.js%3Fv=2"></script>
+     
+	    	<script language="javascript" type="text/javascript" src="js/user.js%3Fv=2"></script>
+     
+	    	<script language="javascript" type="text/javascript" src="js/validation.js%3Fv=2"></script>
+    
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">  
+  <script src="https://www.google.com/recaptcha/api.js?render=6LeoPZ0rAAAAAIMBUJYDCprsUo3F0CYknqc7E3ZT"></script>
+<script language="javascript" type="text/javascript" src="js/captcha.js"></script>  
+  <script>
+  	var location_confirm='';
+  	var cookie_domain='komforties.system-na-miru.cz';
+  </script>
+  
+  <title>Komforties.cz</title>
+  <meta name="description" content="">
+  
+  </head>
+  <body>
+  
+  <div class="for_header">
+  	<div class="header">
+  		<a href="index.html" class="logo">
+  			<img src="design/komforties-logo.svg">
+  			<span>Komforties</span>
+  			<div class="clear"></div>
+  		</a>
+  	
+  		<ul class="menu" id="main_menu">
+  			<li>
+  				<a href="index.html">Objednat</a>
+  			</li>
+  			<li>
+  				<a href="o-nas/index.html">O nás</a>
+  			</li>
+  			<li>
+  				<a href="nase-sluzby/index.html">Naše služby</a>
+  			</li>
+  			<li>
+  				<a href="reference/index.html">Reference</a>
+  			</li>
+  			<li>
+  				<a href="kariera/index.html">Kariéra</a>
+  			</li>
+  			<li>
+  				<a href="kontakt/index.html">Kontakt</a>
+  			</li>
+  		</ul>
+  		
+  		<div class="mobile_menu" id="mobile_menu" onclick="update_mobile_menu_show();">
+			<span class="line_1"></span>
+			<span class="line_2"></span>
+			<span class="line_3"></span>
+		</div>
+  		
+  		<div class="clear"></div>
+  	</div>
+</div>  
+  <div class="content homepage_top">
+  	<div class="logo">
+  		<img src="design/komforties-logo.svg">
+  		<span>Komforties</span>
+  	</div>
+  	
+  	<h1>
+  		Objednejte si úklid ještě dnes a&nbsp;dopřejte si více volného času!
+  	</h1>
+  	<p>
+		Naším cílem je ušetřit vám čas, který můžete věnovat svým blízkým. Ať už potřebujete pravidelný úklid domácnosti, jednorázový generální úklid nebo jen pomoc s okny či žehlením, postaráme se o to, aby váš domov byl vždy voňavý a uklizený.
+  	</p>
+  	
+  	<div class="for_button">
+  		<a href="index.html#" class="button" onClick="return scroll_to('service_main_select');">Objednat úklid</a>
+  	</div>
+  	
+  </div>
+  
+  <hr>
+  
+  <form action="https://komforties.system-na-miru.cz/action" method="post" id="order_form" onSubmit="return recaptcha_generate('order_form');">
+  <input type="hidden" name="module" value="order">
+  <input type="hidden" name="make" value="save_order">
+  <input type="hidden" name="recaptcha" value="">
+  
+  <div class="content main_select" id="service_main_select">
+  	<input type="hidden" name="selected_service_group_id" id="selected_service_group_id" value="0">
+  
+  	<div class="for_boxes">
+  		<a href="index.html#" onClick="return select_service_group(this,'normal',1,'Y','Y');" class="box">
+  			<img src="design/main_icon_1.svg">
+  			<span>
+  				Běžný úklid
+  			</span>
+  			<div class="more_info">
+				Quisque vestibulum neque in tellus sodales, quis molestie neque euismod. Sed scelerisque lacinia iaculis. Aliquam vel sem tortor.
+  			</div>
+  		</a>
+  		<a href="index.html#" onClick="return select_service_group(this,'general',2,'N','N');" class="box">
+  			<img src="design/main_icon_2.svg">
+  			<span>
+  				Generální úklid
+  			</span>
+  			<div class="more_info">
+				Sed ultrices odio vel diam fringilla, vel pulvinar lectus cursus. Curabitur iaculis nec nisi posuere imperdiet.
+  			</div>
+  		</a>
+  		<a href="index.html#" onClick="return select_service_group(this,'senior',6,'Y','Y');" class="box">
+  			<img src="design/main_icon_5.svg">
+  			<span>
+  				Úklid pro seniory
+  			</span>
+  			<div class="more_info">
+				Nam cursus, mi vitae egestas pretium, felis tellus feugiat eros, ut condimentum nisi purus sed augue. Maecenas at enim mi.
+  			</div>
+  		</a>
+  		<a href="index.html#" onClick="return select_service_group(this,'others',5,'Y','Y');" class="box">
+  			<img src="design/main_icon_4.svg">
+  			<span>
+  				Ostatní
+  			</span>
+  			<div class="more_info">
+				Phasellus sed purus non nibh iaculis tincidunt at vitae justo. Aenean consequat egestas augue a imperdiet.
+  			</div>
+  		</a>
+  	</div>
+  	
+  	  	<div class="clear h_20"></div>
+  </div>
+  	
+  <hr>
+  
+  <div class="content steps step_1" id="main_data_setting" style="display:none;">
+  	
+  	<div class="service_content service_content_1" id="service_content_normal" style="display:none;">
+	<h2>Běžný úklid</h2>
+	<p class="desc">
+		kompletní úklid domácnosti
+	</p>
+	
+	<div class="form">
+		<div class="form_item">
+	  		<div class="selector" data-name="variant_select_1_1">
+	  			<div class="selector_info">
+	  				<select id="variant_select_1" name="variant_select_1_1" data-service_id="1" onChange="update_add_service_content_show(this,1); recalculate_service_price(); scroll_to('add_service_content_1',($(this).parent().next().height()+40));">
+						<option value="0" data-price="0" data-hours="0">0</option>
+													<option value="1" data-price="1170" data-hours="3">1</option>
+													<option value="2" data-price="1560" data-hours="4">2</option>
+													<option value="3" data-price="1950" data-hours="5">3</option>
+													<option value="4" data-price="2340" data-hours="6">4</option>
+													<option value="5" data-price="1400" data-hours="3">5</option>
+													<option value="6" data-price="1870" data-hours="4">6</option>
+													<option value="7" data-price="2340" data-hours="5">7</option>
+													<option value="8" data-price="2800" data-hours="6">8</option>
+											</select>
+	  				<div class="selector_info_text">
+	  					<div class="selector_info_text_label">
+	  						úklid domácnosti
+	  					</div>
+	  					<div class="selector_info_text_selected">
+	  						<strong>--- vyberte ---</strong>
+	  						<span class="price_info"></span>
+	  					</div>
+	  				</div>
+	  				<div class="clear"></div>
+	  			</div>
+	  			<div class="for_options">
+	  				<div class="options">
+	  							  					<div class="option" data-value="1">
+		  						<div class="left_content">
+		  							<strong>Byt do 2+1</strong>
+		  						</div>
+		  						<div class="right_content">
+		  							<span class="price_info">1 170 Kč; 3 hod</span>
+		  						</div>
+		  						<div class="clear"></div>
+		  					</div>
+		  						  					<div class="option" data-value="2">
+		  						<div class="left_content">
+		  							<strong>Byt do 3+1</strong>
+		  						</div>
+		  						<div class="right_content">
+		  							<span class="price_info">1 560 Kč; 4 hod</span>
+		  						</div>
+		  						<div class="clear"></div>
+		  					</div>
+		  						  					<div class="option" data-value="3">
+		  						<div class="left_content">
+		  							<strong>Byt do 4+1</strong>
+		  						</div>
+		  						<div class="right_content">
+		  							<span class="price_info">1 950 Kč; 5 hod</span>
+		  						</div>
+		  						<div class="clear"></div>
+		  					</div>
+		  						  					<div class="option" data-value="4">
+		  						<div class="left_content">
+		  							<strong>Byt do 5+1</strong>
+		  						</div>
+		  						<div class="right_content">
+		  							<span class="price_info">2 340 Kč; 6 hod</span>
+		  						</div>
+		  						<div class="clear"></div>
+		  					</div>
+		  						  					<div class="option" data-value="5">
+		  						<div class="left_content">
+		  							<strong>Dům do 2+1</strong>
+		  						</div>
+		  						<div class="right_content">
+		  							<span class="price_info">1 400 Kč; 3 hod</span>
+		  						</div>
+		  						<div class="clear"></div>
+		  					</div>
+		  						  					<div class="option" data-value="6">
+		  						<div class="left_content">
+		  							<strong>Dům do 3+1</strong>
+		  						</div>
+		  						<div class="right_content">
+		  							<span class="price_info">1 870 Kč; 4 hod</span>
+		  						</div>
+		  						<div class="clear"></div>
+		  					</div>
+		  						  					<div class="option" data-value="7">
+		  						<div class="left_content">
+		  							<strong>Dům do 4+1</strong>
+		  						</div>
+		  						<div class="right_content">
+		  							<span class="price_info">2 340 Kč; 5 hod</span>
+		  						</div>
+		  						<div class="clear"></div>
+		  					</div>
+		  						  					<div class="option" data-value="8">
+		  						<div class="left_content">
+		  							<strong>Dům do 5+1</strong>
+		  						</div>
+		  						<div class="right_content">
+		  							<span class="price_info">2 800 Kč; 6 hod</span>
+		  						</div>
+		  						<div class="clear"></div>
+		  					</div>
+		  					  				</div>
+	  			</div>
+	  		</div>
+	  	</div>
+	  	
+	  	<div class="form_subcontent" id="add_service_content_1" style="display:none;">
+	  		<h3>Doplňkové služby</h3>
+	  		
+	  			  				  			  				  				<div class="form_item w_50">
+	  							  					<div class="check_container">
+					  			<label class="check_label" for="label_selected_service_id_1_2">
+					  				<strong>Vyčištění trouby</strong>
+					  				<span class="price_info"> 319 Kč; 0.5 h</span>
+					  			</label>  			
+								<input type="checkbox" name="selected_service_id_1_2" id="label_selected_service_id_1_2" class="selected_service_id" value="2" data-has_counter="N" onClick="update_service_count_show(this,1,2);">
+					  			<div class="clear"></div>
+					  		</div>
+					  										<input type="hidden" name="count_add_service_1_2_9" value="1" class="check_text for_check_value" data-price="319" data-hours="0.5">
+						  							  	
+										  		<p class="desc after_check">
+							
+					  	</p>
+	  				</div>
+	  				  			  				  				<div class="form_item w_50">
+	  							  					<div class="check_container">
+					  			<label class="check_label" for="label_selected_service_id_1_3">
+					  				<strong>Vyčištění digestoře</strong>
+					  				<span class="price_info"> 319 Kč; 1 h</span>
+					  			</label>  			
+								<input type="checkbox" name="selected_service_id_1_3" id="label_selected_service_id_1_3" class="selected_service_id" value="3" data-has_counter="N" onClick="update_service_count_show(this,1,3);">
+					  			<div class="clear"></div>
+					  		</div>
+					  										<input type="hidden" name="count_add_service_1_3_10" value="1" class="check_text for_check_value" data-price="319" data-hours="1">
+						  							  	
+										  		<p class="desc after_check">
+							
+					  	</p>
+	  				</div>
+	  				  			  				  				<div class="form_item w_50">
+	  						  					<div class="check_with_subcontent">
+	  							  					<div class="check_container">
+					  			<label class="check_label" for="label_selected_service_id_1_4">
+					  				<strong>Vyčištění kuchyňských skříněk</strong>
+					  				<span class="price_info"> 100 Kč; 0.25 h</span>
+					  			</label>  			
+								<input type="checkbox" name="selected_service_id_1_4" id="label_selected_service_id_1_4" class="selected_service_id" value="4" data-has_counter="Y" onClick="update_service_count_show(this,1,4);">
+					  			<div class="clear"></div>
+					  		</div>
+					  								  		<div class="for_check_subcontent" data-row_count="1">
+							  		<div class="check_subcontent" id="service_count_1_4">
+							  											  			<label class="check_label">
+								  				Počet skříněk:
+								  			</label>  			
+								  			<input type="text" name="count_add_service_1_4_17" value="4" class="check_text for_check_value" data-price="100" data-hours="0.25" onChange="recalculate_service_price();">
+								  			<div class="clear h_5"></div>
+								  									  		</div>
+							  	</div>
+													  	
+											  	</div>
+					  					  		<p class="desc after_check">
+							
+					  	</p>
+	  				</div>
+	  				  			  				  				<div class="form_item w_50">
+	  							  					<div class="check_container">
+					  			<label class="check_label" for="label_selected_service_id_1_5">
+					  				<strong>Umýt nádobí</strong>
+					  				<span class="price_info"> 160 Kč; 0.5 h</span>
+					  			</label>  			
+								<input type="checkbox" name="selected_service_id_1_5" id="label_selected_service_id_1_5" class="selected_service_id" value="5" data-has_counter="N" onClick="update_service_count_show(this,1,5);">
+					  			<div class="clear"></div>
+					  		</div>
+					  										<input type="hidden" name="count_add_service_1_5_11" value="1" class="check_text for_check_value" data-price="160" data-hours="0.5">
+						  							  	
+										  		<p class="desc after_check">
+							
+					  	</p>
+	  				</div>
+	  				  			  				  				<div class="form_item w_50">
+	  							  					<div class="check_container">
+					  			<label class="check_label" for="label_selected_service_id_1_6">
+					  				<strong>Vyčištění lednice</strong>
+					  				<span class="price_info"> 350 Kč; 1 h</span>
+					  			</label>  			
+								<input type="checkbox" name="selected_service_id_1_6" id="label_selected_service_id_1_6" class="selected_service_id" value="6" data-has_counter="N" onClick="update_service_count_show(this,1,6);">
+					  			<div class="clear"></div>
+					  		</div>
+					  										<input type="hidden" name="count_add_service_1_6_12" value="1" class="check_text for_check_value" data-price="350" data-hours="1">
+						  							  	
+										  		<p class="desc after_check">
+							
+					  	</p>
+	  				</div>
+	  				  			  				  				<div class="form_item w_50">
+	  							  					<div class="check_container">
+					  			<label class="check_label" for="label_selected_service_id_1_7">
+					  				<strong>Umýt mikrovlnné trouby</strong>
+					  				<span class="price_info"> 150 Kč; 0.25 h</span>
+					  			</label>  			
+								<input type="checkbox" name="selected_service_id_1_7" id="label_selected_service_id_1_7" class="selected_service_id" value="7" data-has_counter="N" onClick="update_service_count_show(this,1,7);">
+					  			<div class="clear"></div>
+					  		</div>
+					  										<input type="hidden" name="count_add_service_1_7_13" value="1" class="check_text for_check_value" data-price="150" data-hours="0.25">
+						  							  	
+										  		<p class="desc after_check">
+							
+					  	</p>
+	  				</div>
+	  				  			  				  				<div class="form_item w_50">
+	  							  					<div class="check_container">
+					  			<label class="check_label" for="label_selected_service_id_1_8">
+					  				<strong>Úklid balkonu/terasy</strong>
+					  				<span class="price_info"> 350 Kč; 0.5 h</span>
+					  			</label>  			
+								<input type="checkbox" name="selected_service_id_1_8" id="label_selected_service_id_1_8" class="selected_service_id" value="8" data-has_counter="N" onClick="update_service_count_show(this,1,8);">
+					  			<div class="clear"></div>
+					  		</div>
+					  										<input type="hidden" name="count_add_service_1_8_14" value="1" class="check_text for_check_value" data-price="350" data-hours="0.5">
+						  							  	
+										  		<p class="desc after_check">
+							
+					  	</p>
+	  				</div>
+	  				  			  				  				<div class="form_item w_50">
+	  						  					<div class="check_with_subcontent">
+	  							  					<div class="check_container">
+					  			<label class="check_label" for="label_selected_service_id_1_9">
+					  				<strong>Mytí oken</strong>
+					  				<span class="price_info">od 280 Kč; 0.5 h</span>
+					  			</label>  			
+								<input type="checkbox" name="selected_service_id_1_9" id="label_selected_service_id_1_9" class="selected_service_id" value="9" data-has_counter="Y" onClick="update_service_count_show(this,1,9);">
+					  			<div class="clear"></div>
+					  		</div>
+					  								  		<div class="for_check_subcontent" data-row_count="3">
+							  		<div class="check_subcontent" id="service_count_1_9">
+							  											  			<label class="check_label">
+								  				Počet klasických oken (280/ks):
+								  			</label>  			
+								  			<input type="text" name="count_add_service_1_9_18" value="1" class="check_text for_check_value" data-price="280" data-hours="0.5" onChange="recalculate_service_price();">
+								  			<div class="clear h_5"></div>
+								  										  			<label class="check_label">
+								  				Počet balkónových oken (350/ks):
+								  			</label>  			
+								  			<input type="text" name="count_add_service_1_9_19" value="0" class="check_text for_check_value" data-price="350" data-hours="0.75" onChange="recalculate_service_price();">
+								  			<div class="clear h_5"></div>
+								  										  			<label class="check_label">
+								  				Počet francouzských oken (350/ks):
+								  			</label>  			
+								  			<input type="text" name="count_add_service_1_9_20" value="0" class="check_text for_check_value" data-price="350" data-hours="0.75" onChange="recalculate_service_price();">
+								  			<div class="clear h_5"></div>
+								  									  		</div>
+							  	</div>
+													  	
+											  	</div>
+					  					  		<p class="desc after_check">
+							<strong>U silně znečištěných oken (po rekonstrukci, malování) si prosím <a href="index.html#" onClick="alert('toto bude odkaz na formulář'); return false;">napište si o kalkulaci</a></strong>
+					  	</p>
+	  				</div>
+	  				  			  				  				<div class="form_item w_50">
+	  						  					<div class="check_with_subcontent">
+	  							  					<div class="check_container">
+					  			<label class="check_label" for="label_selected_service_id_1_10">
+					  				<strong>Žehlení</strong>
+					  				<span class="price_info"> 319 Kč; 1 h</span>
+					  			</label>  			
+								<input type="checkbox" name="selected_service_id_1_10" id="label_selected_service_id_1_10" class="selected_service_id" value="10" data-has_counter="Y" onClick="update_service_count_show(this,1,10);">
+					  			<div class="clear"></div>
+					  		</div>
+					  								  		<div class="for_check_subcontent" data-row_count="1">
+							  		<div class="check_subcontent" id="service_count_1_10">
+							  											  			<label class="check_label">
+								  				Počet hodin:
+								  			</label>  			
+								  			<input type="text" name="count_add_service_1_10_21" value="1" class="check_text for_check_value" data-price="319" data-hours="1" onChange="recalculate_service_price();">
+								  			<div class="clear h_5"></div>
+								  									  		</div>
+							  	</div>
+													  	
+											  	</div>
+					  					  		<p class="desc after_check">
+							
+					  	</p>
+	  				</div>
+	  				  			  				  				<div class="form_item w_50">
+	  							  					<div class="check_container">
+					  			<label class="check_label" for="label_selected_service_id_1_11">
+					  				<strong>Úklid podestýlky pro zvířata</strong>
+					  				<span class="price_info"> 150 Kč; 0.25 h</span>
+					  			</label>  			
+								<input type="checkbox" name="selected_service_id_1_11" id="label_selected_service_id_1_11" class="selected_service_id" value="11" data-has_counter="N" onClick="update_service_count_show(this,1,11);">
+					  			<div class="clear"></div>
+					  		</div>
+					  										<input type="hidden" name="count_add_service_1_11_15" value="1" class="check_text for_check_value" data-price="150" data-hours="0.25">
+						  							  	
+										  		<p class="desc after_check">
+							
+					  	</p>
+	  				</div>
+	  				  			  				  				<div class="form_item w_50">
+	  						  					<div class="check_with_subcontent">
+	  							  					<div class="check_container">
+					  			<label class="check_label" for="label_selected_service_id_1_12">
+					  				<strong>Úklid šatní skříně</strong>
+					  				<span class="price_info"> 319 Kč; 0.5 h</span>
+					  			</label>  			
+								<input type="checkbox" name="selected_service_id_1_12" id="label_selected_service_id_1_12" class="selected_service_id" value="12" data-has_counter="Y" onClick="update_service_count_show(this,1,12);">
+					  			<div class="clear"></div>
+					  		</div>
+					  								  		<div class="for_check_subcontent" data-row_count="1">
+							  		<div class="check_subcontent" id="service_count_1_12">
+							  											  			<label class="check_label">
+								  				Počet skříní:
+								  			</label>  			
+								  			<input type="text" name="count_add_service_1_12_22" value="2" class="check_text for_check_value" data-price="319" data-hours="0.5" onChange="recalculate_service_price();">
+								  			<div class="clear h_5"></div>
+								  									  		</div>
+							  	</div>
+													  	
+											  	</div>
+					  					  		<p class="desc after_check">
+							
+					  	</p>
+	  				</div>
+	  				  			  				  				<div class="form_item w_50">
+	  							  					<div class="check_container">
+					  			<label class="check_label" for="label_selected_service_id_1_13">
+					  				<strong>vymyjeme pračku/sušičku</strong>
+					  				<span class="price_info"> 200 Kč; 0.5 h</span>
+					  			</label>  			
+								<input type="checkbox" name="selected_service_id_1_13" id="label_selected_service_id_1_13" class="selected_service_id" value="13" data-has_counter="N" onClick="update_service_count_show(this,1,13);">
+					  			<div class="clear"></div>
+					  		</div>
+					  										<input type="hidden" name="count_add_service_1_13_16" value="1" class="check_text for_check_value" data-price="200" data-hours="0.5">
+						  							  	
+										  		<p class="desc after_check">
+							
+					  	</p>
+	  				</div>
+	  				  			  	</div>
+	</div>
+	
+	
+</div>  	
+  	<div class="service_content service_content_2" id="service_content_general" style="display:none;">
+	<h2>Generální úklid</h2>
+	<p class="desc">
+		velký generální úklid celé domácnosti
+	</p>
+	
+	<div class="form">
+		<div class="form_item">
+	  		<div class="selector" data-name="variant_select_2_1">
+	  			<div class="selector_info">
+	  				<select id="variant_select_1" name="variant_select_2_1" data-service_id="1" onChange="update_add_service_content_show(this,2); recalculate_service_price(); scroll_to('add_service_content_2',($(this).parent().next().height()+40));">
+						<option value="0" data-price="0" data-hours="0">0</option>
+													<option value="23" data-price="2650" data-hours="3">23</option>
+													<option value="24" data-price="3250" data-hours="4">24</option>
+													<option value="25" data-price="3750" data-hours="5">25</option>
+													<option value="26" data-price="4350" data-hours="6">26</option>
+													<option value="27" data-price="5250" data-hours="3">27</option>
+											</select>
+	  				<div class="selector_info_text">
+	  					<div class="selector_info_text_label">
+	  						úklid domácnosti
+	  					</div>
+	  					<div class="selector_info_text_selected">
+	  						<strong>--- vyberte ---</strong>
+	  						<span class="price_info"></span>
+	  					</div>
+	  				</div>
+	  				<div class="clear"></div>
+	  			</div>
+	  			<div class="for_options">
+	  				<div class="options">
+	  							  					<div class="option" data-value="23">
+		  						<div class="left_content">
+		  							<strong>do 30m2</strong>
+		  						</div>
+		  						<div class="right_content">
+		  							<span class="price_info">2 650 Kč; 3 hod</span>
+		  						</div>
+		  						<div class="clear"></div>
+		  					</div>
+		  						  					<div class="option" data-value="24">
+		  						<div class="left_content">
+		  							<strong>do 50m2</strong>
+		  						</div>
+		  						<div class="right_content">
+		  							<span class="price_info">3 250 Kč; 4 hod</span>
+		  						</div>
+		  						<div class="clear"></div>
+		  					</div>
+		  						  					<div class="option" data-value="25">
+		  						<div class="left_content">
+		  							<strong>do 70m2</strong>
+		  						</div>
+		  						<div class="right_content">
+		  							<span class="price_info">3 750 Kč; 5 hod</span>
+		  						</div>
+		  						<div class="clear"></div>
+		  					</div>
+		  						  					<div class="option" data-value="26">
+		  						<div class="left_content">
+		  							<strong>do 100m2</strong>
+		  						</div>
+		  						<div class="right_content">
+		  							<span class="price_info">4 350 Kč; 6 hod</span>
+		  						</div>
+		  						<div class="clear"></div>
+		  					</div>
+		  						  					<div class="option" data-value="27">
+		  						<div class="left_content">
+		  							<strong>nad 100m2</strong>
+		  						</div>
+		  						<div class="right_content">
+		  							<span class="price_info">5 250 Kč; 3 hod</span>
+		  						</div>
+		  						<div class="clear"></div>
+		  					</div>
+		  					  				</div>
+	  			</div>
+	  		</div>
+	  	</div>
+	  	
+	  	<div class="form_subcontent" id="add_service_content_2" style="display:none;">
+	  		<h3>Doplňkové služby</h3>
+	  		
+	  			  				  			  				  				<div class="form_item w_50">
+	  						  					<div class="check_with_subcontent">
+	  							  					<div class="check_container">
+					  			<label class="check_label" for="label_selected_service_id_2_4">
+					  				<strong>Vyčištění kuchyňských skříněk</strong>
+					  				<span class="price_info"> 100 Kč; 0.25 h</span>
+					  			</label>  			
+								<input type="checkbox" name="selected_service_id_2_4" id="label_selected_service_id_2_4" class="selected_service_id" value="4" data-has_counter="Y" onClick="update_service_count_show(this,1,4);">
+					  			<div class="clear"></div>
+					  		</div>
+					  								  		<div class="for_check_subcontent" data-row_count="1">
+							  		<div class="check_subcontent" id="service_count_2_4">
+							  											  			<label class="check_label">
+								  				Počet skříněk:
+								  			</label>  			
+								  			<input type="text" name="count_add_service_2_4_17" value="4" class="check_text for_check_value" data-price="100" data-hours="0.25" onChange="recalculate_service_price();">
+								  			<div class="clear h_5"></div>
+								  									  		</div>
+							  	</div>
+													  	
+											  	</div>
+					  					  		<p class="desc after_check">
+							
+					  	</p>
+	  				</div>
+	  				  			  				  				<div class="form_item w_50">
+	  						  					<div class="check_with_subcontent">
+	  							  					<div class="check_container">
+					  			<label class="check_label" for="label_selected_service_id_2_10">
+					  				<strong>Žehlení</strong>
+					  				<span class="price_info"> 319 Kč; 1 h</span>
+					  			</label>  			
+								<input type="checkbox" name="selected_service_id_2_10" id="label_selected_service_id_2_10" class="selected_service_id" value="10" data-has_counter="Y" onClick="update_service_count_show(this,1,10);">
+					  			<div class="clear"></div>
+					  		</div>
+					  								  		<div class="for_check_subcontent" data-row_count="1">
+							  		<div class="check_subcontent" id="service_count_2_10">
+							  											  			<label class="check_label">
+								  				Počet hodin:
+								  			</label>  			
+								  			<input type="text" name="count_add_service_2_10_21" value="1" class="check_text for_check_value" data-price="319" data-hours="1" onChange="recalculate_service_price();">
+								  			<div class="clear h_5"></div>
+								  									  		</div>
+							  	</div>
+													  	
+											  	</div>
+					  					  		<p class="desc after_check">
+							
+					  	</p>
+	  				</div>
+	  				  			  				  				<div class="form_item w_50">
+	  						  					<div class="check_with_subcontent">
+	  							  					<div class="check_container">
+					  			<label class="check_label" for="label_selected_service_id_2_12">
+					  				<strong>Úklid šatní skříně</strong>
+					  				<span class="price_info"> 319 Kč; 0.5 h</span>
+					  			</label>  			
+								<input type="checkbox" name="selected_service_id_2_12" id="label_selected_service_id_2_12" class="selected_service_id" value="12" data-has_counter="Y" onClick="update_service_count_show(this,1,12);">
+					  			<div class="clear"></div>
+					  		</div>
+					  								  		<div class="for_check_subcontent" data-row_count="1">
+							  		<div class="check_subcontent" id="service_count_2_12">
+							  											  			<label class="check_label">
+								  				Počet skříní:
+								  			</label>  			
+								  			<input type="text" name="count_add_service_2_12_22" value="2" class="check_text for_check_value" data-price="319" data-hours="0.5" onChange="recalculate_service_price();">
+								  			<div class="clear h_5"></div>
+								  									  		</div>
+							  	</div>
+													  	
+											  	</div>
+					  					  		<p class="desc after_check">
+							
+					  	</p>
+	  				</div>
+	  				  			  	</div>
+	</div>
+	
+	
+</div>  	
+  	<div class="service_content service_content_6" id="service_content_senior" style="display:none;">
+	<h2>Úklid pro seniory</h2>
+	<p class="desc">
+		Úklidová služba seniorům
+	</p>
+	
+	<div class="form">
+		<div class="form_item">
+	  		<div class="selector" data-name="variant_select_6_1">
+	  			<div class="selector_info">
+	  				<select id="variant_select_1" name="variant_select_6_1" data-service_id="1" onChange="update_add_service_content_show(this,6); recalculate_service_price(); scroll_to('add_service_content_6',($(this).parent().next().height()+40));">
+						<option value="0" data-price="0" data-hours="0">0</option>
+													<option value="1" data-price="1053" data-hours="3">1</option>
+													<option value="2" data-price="1404" data-hours="4">2</option>
+													<option value="3" data-price="1755" data-hours="5">3</option>
+													<option value="4" data-price="2106" data-hours="6">4</option>
+													<option value="5" data-price="1260" data-hours="3">5</option>
+													<option value="6" data-price="1683" data-hours="4">6</option>
+													<option value="7" data-price="2106" data-hours="5">7</option>
+													<option value="8" data-price="2520" data-hours="6">8</option>
+											</select>
+	  				<div class="selector_info_text">
+	  					<div class="selector_info_text_label">
+	  						úklid domácnosti
+	  					</div>
+	  					<div class="selector_info_text_selected">
+	  						<strong>--- vyberte ---</strong>
+	  						<span class="price_info"></span>
+	  					</div>
+	  				</div>
+	  				<div class="clear"></div>
+	  			</div>
+	  			<div class="for_options">
+	  				<div class="options">
+	  							  					<div class="option" data-value="1">
+		  						<div class="left_content">
+		  							<strong>Byt do 2+1</strong>
+		  						</div>
+		  						<div class="right_content">
+		  							<span class="price_info">1 053 Kč; 3 hod</span>
+		  						</div>
+		  						<div class="clear"></div>
+		  					</div>
+		  						  					<div class="option" data-value="2">
+		  						<div class="left_content">
+		  							<strong>Byt do 3+1</strong>
+		  						</div>
+		  						<div class="right_content">
+		  							<span class="price_info">1 404 Kč; 4 hod</span>
+		  						</div>
+		  						<div class="clear"></div>
+		  					</div>
+		  						  					<div class="option" data-value="3">
+		  						<div class="left_content">
+		  							<strong>Byt do 4+1</strong>
+		  						</div>
+		  						<div class="right_content">
+		  							<span class="price_info">1 755 Kč; 5 hod</span>
+		  						</div>
+		  						<div class="clear"></div>
+		  					</div>
+		  						  					<div class="option" data-value="4">
+		  						<div class="left_content">
+		  							<strong>Byt do 5+1</strong>
+		  						</div>
+		  						<div class="right_content">
+		  							<span class="price_info">2 106 Kč; 6 hod</span>
+		  						</div>
+		  						<div class="clear"></div>
+		  					</div>
+		  						  					<div class="option" data-value="5">
+		  						<div class="left_content">
+		  							<strong>Dům do 2+1</strong>
+		  						</div>
+		  						<div class="right_content">
+		  							<span class="price_info">1 260 Kč; 3 hod</span>
+		  						</div>
+		  						<div class="clear"></div>
+		  					</div>
+		  						  					<div class="option" data-value="6">
+		  						<div class="left_content">
+		  							<strong>Dům do 3+1</strong>
+		  						</div>
+		  						<div class="right_content">
+		  							<span class="price_info">1 683 Kč; 4 hod</span>
+		  						</div>
+		  						<div class="clear"></div>
+		  					</div>
+		  						  					<div class="option" data-value="7">
+		  						<div class="left_content">
+		  							<strong>Dům do 4+1</strong>
+		  						</div>
+		  						<div class="right_content">
+		  							<span class="price_info">2 106 Kč; 5 hod</span>
+		  						</div>
+		  						<div class="clear"></div>
+		  					</div>
+		  						  					<div class="option" data-value="8">
+		  						<div class="left_content">
+		  							<strong>Dům do 5+1</strong>
+		  						</div>
+		  						<div class="right_content">
+		  							<span class="price_info">2 520 Kč; 6 hod</span>
+		  						</div>
+		  						<div class="clear"></div>
+		  					</div>
+		  					  				</div>
+	  			</div>
+	  		</div>
+	  	</div>
+	  	
+	  	<div class="form_subcontent" id="add_service_content_6" style="display:none;">
+	  		<h3>Doplňkové služby</h3>
+	  		
+	  			  				  			  				  				<div class="form_item w_50">
+	  							  					<div class="check_container">
+					  			<label class="check_label" for="label_selected_service_id_6_2">
+					  				<strong>Vyčištění trouby</strong>
+					  				<span class="price_info"> 319 Kč; 0.5 h</span>
+					  			</label>  			
+								<input type="checkbox" name="selected_service_id_6_2" id="label_selected_service_id_6_2" class="selected_service_id" value="2" data-has_counter="N" onClick="update_service_count_show(this,1,2);">
+					  			<div class="clear"></div>
+					  		</div>
+					  										<input type="hidden" name="count_add_service_6_2_9" value="1" class="check_text for_check_value" data-price="319" data-hours="0.5">
+						  							  	
+										  		<p class="desc after_check">
+							
+					  	</p>
+	  				</div>
+	  				  			  				  				<div class="form_item w_50">
+	  							  					<div class="check_container">
+					  			<label class="check_label" for="label_selected_service_id_6_3">
+					  				<strong>Vyčištění digestoře</strong>
+					  				<span class="price_info"> 319 Kč; 1 h</span>
+					  			</label>  			
+								<input type="checkbox" name="selected_service_id_6_3" id="label_selected_service_id_6_3" class="selected_service_id" value="3" data-has_counter="N" onClick="update_service_count_show(this,1,3);">
+					  			<div class="clear"></div>
+					  		</div>
+					  										<input type="hidden" name="count_add_service_6_3_10" value="1" class="check_text for_check_value" data-price="319" data-hours="1">
+						  							  	
+										  		<p class="desc after_check">
+							
+					  	</p>
+	  				</div>
+	  				  			  				  				<div class="form_item w_50">
+	  						  					<div class="check_with_subcontent">
+	  							  					<div class="check_container">
+					  			<label class="check_label" for="label_selected_service_id_6_4">
+					  				<strong>Vyčištění kuchyňských skříněk</strong>
+					  				<span class="price_info"> 100 Kč; 0.25 h</span>
+					  			</label>  			
+								<input type="checkbox" name="selected_service_id_6_4" id="label_selected_service_id_6_4" class="selected_service_id" value="4" data-has_counter="Y" onClick="update_service_count_show(this,1,4);">
+					  			<div class="clear"></div>
+					  		</div>
+					  								  		<div class="for_check_subcontent" data-row_count="1">
+							  		<div class="check_subcontent" id="service_count_6_4">
+							  											  			<label class="check_label">
+								  				Počet skříněk:
+								  			</label>  			
+								  			<input type="text" name="count_add_service_6_4_17" value="4" class="check_text for_check_value" data-price="100" data-hours="0.25" onChange="recalculate_service_price();">
+								  			<div class="clear h_5"></div>
+								  									  		</div>
+							  	</div>
+													  	
+											  	</div>
+					  					  		<p class="desc after_check">
+							
+					  	</p>
+	  				</div>
+	  				  			  				  				<div class="form_item w_50">
+	  							  					<div class="check_container">
+					  			<label class="check_label" for="label_selected_service_id_6_5">
+					  				<strong>Umýt nádobí</strong>
+					  				<span class="price_info"> 160 Kč; 0.5 h</span>
+					  			</label>  			
+								<input type="checkbox" name="selected_service_id_6_5" id="label_selected_service_id_6_5" class="selected_service_id" value="5" data-has_counter="N" onClick="update_service_count_show(this,1,5);">
+					  			<div class="clear"></div>
+					  		</div>
+					  										<input type="hidden" name="count_add_service_6_5_11" value="1" class="check_text for_check_value" data-price="160" data-hours="0.5">
+						  							  	
+										  		<p class="desc after_check">
+							
+					  	</p>
+	  				</div>
+	  				  			  				  				<div class="form_item w_50">
+	  							  					<div class="check_container">
+					  			<label class="check_label" for="label_selected_service_id_6_6">
+					  				<strong>Vyčištění lednice</strong>
+					  				<span class="price_info"> 350 Kč; 1 h</span>
+					  			</label>  			
+								<input type="checkbox" name="selected_service_id_6_6" id="label_selected_service_id_6_6" class="selected_service_id" value="6" data-has_counter="N" onClick="update_service_count_show(this,1,6);">
+					  			<div class="clear"></div>
+					  		</div>
+					  										<input type="hidden" name="count_add_service_6_6_12" value="1" class="check_text for_check_value" data-price="350" data-hours="1">
+						  							  	
+										  		<p class="desc after_check">
+							
+					  	</p>
+	  				</div>
+	  				  			  				  				<div class="form_item w_50">
+	  							  					<div class="check_container">
+					  			<label class="check_label" for="label_selected_service_id_6_7">
+					  				<strong>Umýt mikrovlnné trouby</strong>
+					  				<span class="price_info"> 150 Kč; 0.25 h</span>
+					  			</label>  			
+								<input type="checkbox" name="selected_service_id_6_7" id="label_selected_service_id_6_7" class="selected_service_id" value="7" data-has_counter="N" onClick="update_service_count_show(this,1,7);">
+					  			<div class="clear"></div>
+					  		</div>
+					  										<input type="hidden" name="count_add_service_6_7_13" value="1" class="check_text for_check_value" data-price="150" data-hours="0.25">
+						  							  	
+										  		<p class="desc after_check">
+							
+					  	</p>
+	  				</div>
+	  				  			  				  				<div class="form_item w_50">
+	  							  					<div class="check_container">
+					  			<label class="check_label" for="label_selected_service_id_6_8">
+					  				<strong>Úklid balkonu/terasy</strong>
+					  				<span class="price_info"> 350 Kč; 0.5 h</span>
+					  			</label>  			
+								<input type="checkbox" name="selected_service_id_6_8" id="label_selected_service_id_6_8" class="selected_service_id" value="8" data-has_counter="N" onClick="update_service_count_show(this,1,8);">
+					  			<div class="clear"></div>
+					  		</div>
+					  										<input type="hidden" name="count_add_service_6_8_14" value="1" class="check_text for_check_value" data-price="350" data-hours="0.5">
+						  							  	
+										  		<p class="desc after_check">
+							
+					  	</p>
+	  				</div>
+	  				  			  				  				<div class="form_item w_50">
+	  						  					<div class="check_with_subcontent">
+	  							  					<div class="check_container">
+					  			<label class="check_label" for="label_selected_service_id_6_9">
+					  				<strong>Mytí oken</strong>
+					  				<span class="price_info">od 280 Kč; 0.5 h</span>
+					  			</label>  			
+								<input type="checkbox" name="selected_service_id_6_9" id="label_selected_service_id_6_9" class="selected_service_id" value="9" data-has_counter="Y" onClick="update_service_count_show(this,1,9);">
+					  			<div class="clear"></div>
+					  		</div>
+					  								  		<div class="for_check_subcontent" data-row_count="3">
+							  		<div class="check_subcontent" id="service_count_6_9">
+							  											  			<label class="check_label">
+								  				Počet klasických oken (280/ks):
+								  			</label>  			
+								  			<input type="text" name="count_add_service_6_9_18" value="1" class="check_text for_check_value" data-price="280" data-hours="0.5" onChange="recalculate_service_price();">
+								  			<div class="clear h_5"></div>
+								  										  			<label class="check_label">
+								  				Počet balkónových oken (350/ks):
+								  			</label>  			
+								  			<input type="text" name="count_add_service_6_9_19" value="0" class="check_text for_check_value" data-price="350" data-hours="0.75" onChange="recalculate_service_price();">
+								  			<div class="clear h_5"></div>
+								  										  			<label class="check_label">
+								  				Počet francouzských oken (350/ks):
+								  			</label>  			
+								  			<input type="text" name="count_add_service_6_9_20" value="0" class="check_text for_check_value" data-price="350" data-hours="0.75" onChange="recalculate_service_price();">
+								  			<div class="clear h_5"></div>
+								  									  		</div>
+							  	</div>
+													  	
+											  	</div>
+					  					  		<p class="desc after_check">
+							<strong>U silně znečištěných oken (po rekonstrukci, malování) si prosím <a href="index.html#" onClick="alert('toto bude odkaz na formulář'); return false;">napište si o kalkulaci</a></strong>
+					  	</p>
+	  				</div>
+	  				  			  				  				<div class="form_item w_50">
+	  						  					<div class="check_with_subcontent">
+	  							  					<div class="check_container">
+					  			<label class="check_label" for="label_selected_service_id_6_10">
+					  				<strong>Žehlení</strong>
+					  				<span class="price_info"> 319 Kč; 1 h</span>
+					  			</label>  			
+								<input type="checkbox" name="selected_service_id_6_10" id="label_selected_service_id_6_10" class="selected_service_id" value="10" data-has_counter="Y" onClick="update_service_count_show(this,1,10);">
+					  			<div class="clear"></div>
+					  		</div>
+					  								  		<div class="for_check_subcontent" data-row_count="1">
+							  		<div class="check_subcontent" id="service_count_6_10">
+							  											  			<label class="check_label">
+								  				Počet hodin:
+								  			</label>  			
+								  			<input type="text" name="count_add_service_6_10_21" value="1" class="check_text for_check_value" data-price="319" data-hours="1" onChange="recalculate_service_price();">
+								  			<div class="clear h_5"></div>
+								  									  		</div>
+							  	</div>
+													  	
+											  	</div>
+					  					  		<p class="desc after_check">
+							
+					  	</p>
+	  				</div>
+	  				  			  				  				<div class="form_item w_50">
+	  							  					<div class="check_container">
+					  			<label class="check_label" for="label_selected_service_id_6_11">
+					  				<strong>Úklid podestýlky pro zvířata</strong>
+					  				<span class="price_info"> 150 Kč; 0.25 h</span>
+					  			</label>  			
+								<input type="checkbox" name="selected_service_id_6_11" id="label_selected_service_id_6_11" class="selected_service_id" value="11" data-has_counter="N" onClick="update_service_count_show(this,1,11);">
+					  			<div class="clear"></div>
+					  		</div>
+					  										<input type="hidden" name="count_add_service_6_11_15" value="1" class="check_text for_check_value" data-price="150" data-hours="0.25">
+						  							  	
+										  		<p class="desc after_check">
+							
+					  	</p>
+	  				</div>
+	  				  			  				  				<div class="form_item w_50">
+	  						  					<div class="check_with_subcontent">
+	  							  					<div class="check_container">
+					  			<label class="check_label" for="label_selected_service_id_6_12">
+					  				<strong>Úklid šatní skříně</strong>
+					  				<span class="price_info"> 319 Kč; 0.5 h</span>
+					  			</label>  			
+								<input type="checkbox" name="selected_service_id_6_12" id="label_selected_service_id_6_12" class="selected_service_id" value="12" data-has_counter="Y" onClick="update_service_count_show(this,1,12);">
+					  			<div class="clear"></div>
+					  		</div>
+					  								  		<div class="for_check_subcontent" data-row_count="1">
+							  		<div class="check_subcontent" id="service_count_6_12">
+							  											  			<label class="check_label">
+								  				Počet skříní:
+								  			</label>  			
+								  			<input type="text" name="count_add_service_6_12_22" value="2" class="check_text for_check_value" data-price="319" data-hours="0.5" onChange="recalculate_service_price();">
+								  			<div class="clear h_5"></div>
+								  									  		</div>
+							  	</div>
+													  	
+											  	</div>
+					  					  		<p class="desc after_check">
+							
+					  	</p>
+	  				</div>
+	  				  			  				  				<div class="form_item w_50">
+	  							  					<div class="check_container">
+					  			<label class="check_label" for="label_selected_service_id_6_13">
+					  				<strong>vymyjeme pračku/sušičku</strong>
+					  				<span class="price_info"> 200 Kč; 0.5 h</span>
+					  			</label>  			
+								<input type="checkbox" name="selected_service_id_6_13" id="label_selected_service_id_6_13" class="selected_service_id" value="13" data-has_counter="N" onClick="update_service_count_show(this,1,13);">
+					  			<div class="clear"></div>
+					  		</div>
+					  										<input type="hidden" name="count_add_service_6_13_16" value="1" class="check_text for_check_value" data-price="200" data-hours="0.5">
+						  							  	
+										  		<p class="desc after_check">
+							
+					  	</p>
+	  				</div>
+	  				  			  	</div>
+	</div>
+	
+	
+</div>  	
+  	<div class="service_content service_content_5" id="service_content_others" style="display:none;">
+	<h2>Úklidové služby</h2>
+	<p class="desc">
+		potřebujete s něčím pomoci?
+	</p>
+	
+	<div class="form">
+  		  			  				<div class="form_item w_50">
+  						  					<div class="check_container">
+				  			<label class="check_label" for="label_selected_service_id_5_2">
+				  				<strong>Vyčištění trouby</strong>
+				  				<span class="price_info"> 319 Kč; 0.5 h</span>
+				  			</label>  			
+							<input type="checkbox" name="selected_service_id_5_2" id="label_selected_service_id_5_2" class="selected_service_id" value="2" data-has_counter="N" onClick="update_service_count_show(this,1,2);">
+				  			<div class="clear"></div>
+				  		</div>
+				  									<input type="hidden" name="count_add_service_5_2_9" value="1" class="check_text for_check_value" data-price="319" data-hours="0.5">
+					  							  	
+								  		<p class="desc after_check">
+						
+				  	</p>
+  				</div>
+  			  		  			  				<div class="form_item w_50">
+  						  					<div class="check_container">
+				  			<label class="check_label" for="label_selected_service_id_5_3">
+				  				<strong>Vyčištění digestoře</strong>
+				  				<span class="price_info"> 319 Kč; 1 h</span>
+				  			</label>  			
+							<input type="checkbox" name="selected_service_id_5_3" id="label_selected_service_id_5_3" class="selected_service_id" value="3" data-has_counter="N" onClick="update_service_count_show(this,1,3);">
+				  			<div class="clear"></div>
+				  		</div>
+				  									<input type="hidden" name="count_add_service_5_3_10" value="1" class="check_text for_check_value" data-price="319" data-hours="1">
+					  							  	
+								  		<p class="desc after_check">
+						
+				  	</p>
+  				</div>
+  			  		  			  				<div class="form_item w_50">
+  					  					<div class="check_with_subcontent">
+  						  					<div class="check_container">
+				  			<label class="check_label" for="label_selected_service_id_5_4">
+				  				<strong>Vyčištění kuchyňských skříněk</strong>
+				  				<span class="price_info"> 100 Kč; 0.25 h</span>
+				  			</label>  			
+							<input type="checkbox" name="selected_service_id_5_4" id="label_selected_service_id_5_4" class="selected_service_id" value="4" data-has_counter="Y" onClick="update_service_count_show(this,1,4);">
+				  			<div class="clear"></div>
+				  		</div>
+				  							  		<div class="for_check_subcontent" data-row_count="1">
+						  		<div class="check_subcontent" id="service_count_5_4">
+						  										  			<label class="check_label">
+							  				Počet skříněk:
+							  			</label>  			
+							  			<input type="text" name="count_add_service_5_4_17" value="4" class="check_text for_check_value" data-price="100" data-hours="0.25" onChange="recalculate_service_price();">
+							  			<div class="clear h_5"></div>
+							  								  		</div>
+						  	</div>
+												  	
+									  	</div>
+				  				  		<p class="desc after_check">
+						
+				  	</p>
+  				</div>
+  			  		  			  				<div class="form_item w_50">
+  						  					<div class="check_container">
+				  			<label class="check_label" for="label_selected_service_id_5_5">
+				  				<strong>Umýt nádobí</strong>
+				  				<span class="price_info"> 160 Kč; 0.5 h</span>
+				  			</label>  			
+							<input type="checkbox" name="selected_service_id_5_5" id="label_selected_service_id_5_5" class="selected_service_id" value="5" data-has_counter="N" onClick="update_service_count_show(this,1,5);">
+				  			<div class="clear"></div>
+				  		</div>
+				  									<input type="hidden" name="count_add_service_5_5_11" value="1" class="check_text for_check_value" data-price="160" data-hours="0.5">
+					  							  	
+								  		<p class="desc after_check">
+						
+				  	</p>
+  				</div>
+  			  		  			  				<div class="form_item w_50">
+  						  					<div class="check_container">
+				  			<label class="check_label" for="label_selected_service_id_5_6">
+				  				<strong>Vyčištění lednice</strong>
+				  				<span class="price_info"> 350 Kč; 1 h</span>
+				  			</label>  			
+							<input type="checkbox" name="selected_service_id_5_6" id="label_selected_service_id_5_6" class="selected_service_id" value="6" data-has_counter="N" onClick="update_service_count_show(this,1,6);">
+				  			<div class="clear"></div>
+				  		</div>
+				  									<input type="hidden" name="count_add_service_5_6_12" value="1" class="check_text for_check_value" data-price="350" data-hours="1">
+					  							  	
+								  		<p class="desc after_check">
+						
+				  	</p>
+  				</div>
+  			  		  			  				<div class="form_item w_50">
+  						  					<div class="check_container">
+				  			<label class="check_label" for="label_selected_service_id_5_7">
+				  				<strong>Umýt mikrovlnné trouby</strong>
+				  				<span class="price_info"> 150 Kč; 0.25 h</span>
+				  			</label>  			
+							<input type="checkbox" name="selected_service_id_5_7" id="label_selected_service_id_5_7" class="selected_service_id" value="7" data-has_counter="N" onClick="update_service_count_show(this,1,7);">
+				  			<div class="clear"></div>
+				  		</div>
+				  									<input type="hidden" name="count_add_service_5_7_13" value="1" class="check_text for_check_value" data-price="150" data-hours="0.25">
+					  							  	
+								  		<p class="desc after_check">
+						
+				  	</p>
+  				</div>
+  			  		  			  				<div class="form_item w_50">
+  						  					<div class="check_container">
+				  			<label class="check_label" for="label_selected_service_id_5_8">
+				  				<strong>Úklid balkonu/terasy</strong>
+				  				<span class="price_info"> 350 Kč; 0.5 h</span>
+				  			</label>  			
+							<input type="checkbox" name="selected_service_id_5_8" id="label_selected_service_id_5_8" class="selected_service_id" value="8" data-has_counter="N" onClick="update_service_count_show(this,1,8);">
+				  			<div class="clear"></div>
+				  		</div>
+				  									<input type="hidden" name="count_add_service_5_8_14" value="1" class="check_text for_check_value" data-price="350" data-hours="0.5">
+					  							  	
+								  		<p class="desc after_check">
+						
+				  	</p>
+  				</div>
+  			  		  			  				<div class="form_item w_50">
+  					  					<div class="check_with_subcontent">
+  						  					<div class="check_container">
+				  			<label class="check_label" for="label_selected_service_id_5_9">
+				  				<strong>Mytí oken</strong>
+				  				<span class="price_info">od 280 Kč; 0.5 h</span>
+				  			</label>  			
+							<input type="checkbox" name="selected_service_id_5_9" id="label_selected_service_id_5_9" class="selected_service_id" value="9" data-has_counter="Y" onClick="update_service_count_show(this,1,9);">
+				  			<div class="clear"></div>
+				  		</div>
+				  							  		<div class="for_check_subcontent" data-row_count="3">
+						  		<div class="check_subcontent" id="service_count_5_9">
+						  										  			<label class="check_label">
+							  				Počet klasických oken (280/ks):
+							  			</label>  			
+							  			<input type="text" name="count_add_service_5_9_18" value="1" class="check_text for_check_value" data-price="280" data-hours="0.5" onChange="recalculate_service_price();">
+							  			<div class="clear h_5"></div>
+							  									  			<label class="check_label">
+							  				Počet balkónových oken (350/ks):
+							  			</label>  			
+							  			<input type="text" name="count_add_service_5_9_19" value="0" class="check_text for_check_value" data-price="350" data-hours="0.75" onChange="recalculate_service_price();">
+							  			<div class="clear h_5"></div>
+							  									  			<label class="check_label">
+							  				Počet francouzských oken (350/ks):
+							  			</label>  			
+							  			<input type="text" name="count_add_service_5_9_20" value="0" class="check_text for_check_value" data-price="350" data-hours="0.75" onChange="recalculate_service_price();">
+							  			<div class="clear h_5"></div>
+							  								  		</div>
+						  	</div>
+												  	
+									  	</div>
+				  				  		<p class="desc after_check">
+						<strong>U silně znečištěných oken (po rekonstrukci, malování) si prosím <a href="index.html#" onClick="alert('toto bude odkaz na formulář'); return false;">napište si o kalkulaci</a></strong>
+				  	</p>
+  				</div>
+  			  		  			  				<div class="form_item w_50">
+  					  					<div class="check_with_subcontent">
+  						  					<div class="check_container">
+				  			<label class="check_label" for="label_selected_service_id_5_10">
+				  				<strong>Žehlení</strong>
+				  				<span class="price_info"> 319 Kč; 1 h</span>
+				  			</label>  			
+							<input type="checkbox" name="selected_service_id_5_10" id="label_selected_service_id_5_10" class="selected_service_id" value="10" data-has_counter="Y" onClick="update_service_count_show(this,1,10);">
+				  			<div class="clear"></div>
+				  		</div>
+				  							  		<div class="for_check_subcontent" data-row_count="1">
+						  		<div class="check_subcontent" id="service_count_5_10">
+						  										  			<label class="check_label">
+							  				Počet hodin:
+							  			</label>  			
+							  			<input type="text" name="count_add_service_5_10_21" value="1" class="check_text for_check_value" data-price="319" data-hours="1" onChange="recalculate_service_price();">
+							  			<div class="clear h_5"></div>
+							  								  		</div>
+						  	</div>
+												  	
+									  	</div>
+				  				  		<p class="desc after_check">
+						
+				  	</p>
+  				</div>
+  			  		  			  				<div class="form_item w_50">
+  						  					<div class="check_container">
+				  			<label class="check_label" for="label_selected_service_id_5_11">
+				  				<strong>Úklid podestýlky pro zvířata</strong>
+				  				<span class="price_info"> 150 Kč; 0.25 h</span>
+				  			</label>  			
+							<input type="checkbox" name="selected_service_id_5_11" id="label_selected_service_id_5_11" class="selected_service_id" value="11" data-has_counter="N" onClick="update_service_count_show(this,1,11);">
+				  			<div class="clear"></div>
+				  		</div>
+				  									<input type="hidden" name="count_add_service_5_11_15" value="1" class="check_text for_check_value" data-price="150" data-hours="0.25">
+					  							  	
+								  		<p class="desc after_check">
+						
+				  	</p>
+  				</div>
+  			  		  			  				<div class="form_item w_50">
+  					  					<div class="check_with_subcontent">
+  						  					<div class="check_container">
+				  			<label class="check_label" for="label_selected_service_id_5_12">
+				  				<strong>Úklid šatní skříně</strong>
+				  				<span class="price_info"> 319 Kč; 0.5 h</span>
+				  			</label>  			
+							<input type="checkbox" name="selected_service_id_5_12" id="label_selected_service_id_5_12" class="selected_service_id" value="12" data-has_counter="Y" onClick="update_service_count_show(this,1,12);">
+				  			<div class="clear"></div>
+				  		</div>
+				  							  		<div class="for_check_subcontent" data-row_count="1">
+						  		<div class="check_subcontent" id="service_count_5_12">
+						  										  			<label class="check_label">
+							  				Počet skříní:
+							  			</label>  			
+							  			<input type="text" name="count_add_service_5_12_22" value="2" class="check_text for_check_value" data-price="319" data-hours="0.5" onChange="recalculate_service_price();">
+							  			<div class="clear h_5"></div>
+							  								  		</div>
+						  	</div>
+												  	
+									  	</div>
+				  				  		<p class="desc after_check">
+						
+				  	</p>
+  				</div>
+  			  		  			  				<div class="form_item w_50">
+  						  					<div class="check_container">
+				  			<label class="check_label" for="label_selected_service_id_5_13">
+				  				<strong>vymyjeme pračku/sušičku</strong>
+				  				<span class="price_info"> 200 Kč; 0.5 h</span>
+				  			</label>  			
+							<input type="checkbox" name="selected_service_id_5_13" id="label_selected_service_id_5_13" class="selected_service_id" value="13" data-has_counter="N" onClick="update_service_count_show(this,1,13);">
+				  			<div class="clear"></div>
+				  		</div>
+				  									<input type="hidden" name="count_add_service_5_13_16" value="1" class="check_text for_check_value" data-price="200" data-hours="0.5">
+					  							  	
+								  		<p class="desc after_check">
+						
+				  	</p>
+  				</div>
+  			  			</div>
+	
+	
+</div>	
+	<div class="form" id="continue_to_2_button" style="display:none;">
+		<div class="h_20"></div>
+		<div class="form_item for_button">
+  			<input type="button" class="button light" value="Pokračovat" onclick="scroll_to('service_termin_setting');"> 
+  		</div>
+  	</div>		
+		
+		
+	<hr class="wide">
+  </div>
+  
+  <div class="content steps step_2" id="service_termin_setting" style="display:none;">
+  	<h2>
+  		Termín úklidu
+  	</h2>
+  	<p class="desc">
+	  Quisque commodo tempus tempor. Etiam interdum fermentum tristique. Ut nec interdum quam. Suspendisse et metus tincidunt sapien dignissim varius. Fusce viverra efficitur feugiat. Proin vel congue augue, non molestie erat.
+  	</p>
+  	
+  	<div class="form">
+  		<div class="form_item" id="for_preferred_select">
+  			<div class="selector" id="preferred_employee_selector_content">
+	  			
+	  		</div>
+  		</div>
+  		
+  		<div class="selected_time_info" id="selected_date_desc">
+  		</div>
+  		
+  		<input type="hidden" name="service_date" id="selected_service_date">
+		<input type="hidden" name="service_time" id="selected_service_time">
+  		
+  		<div class="form_item for_button">
+  			<input type="button" class="button" value="Vybrat datum" onClick="show_date_select_lightbox();"> 
+  		</div>
+  		
+  		<div class="form_item w_50" id="for_repeat_content">
+	  		<div class="check_with_subcontent">
+		  		<div class="check_container">
+		  			<label class="check_label" for="checkbox_repeat_service">
+		  				<strong>Pravidelný úklid</strong>
+		  			</label>  			
+		  			<input type="checkbox" name="repeated_order" value="Y" id="checkbox_repeat_service" onClick="recalculate_service_price();">
+		  			<div class="clear"></div>
+		  		</div>
+		  		<div class="for_check_subcontent" data-row_count=1>
+			  		<div class="check_subcontent">
+			  			<label class="check_label width_select">
+			  				Perioda opakování:
+			  			</label>  
+						<select class="check_text" name="repeat_period_id" id="select_repeat_setting" onChange="recalculate_service_price();">
+							<option value="0" data-discount_percent="0">--- vyberte ---</option>
+															<option value="1" data-discount_percent="0">každý den (sleva 0%)</option>
+															<option value="2" data-discount_percent="10">1x týdně (sleva 10%)</option>
+															<option value="3" data-discount_percent="20">1x za dva týdny (sleva 20%)</option>
+															<option value="4" data-discount_percent="30">1x za čtyři týdny (sleva 30%)</option>
+													</select>
+			  			<div class="clear h_5"></div>
+			  		</div>
+			  	</div>
+		  	</div>
+	  	</div>
+  	</div>
+  	
+  	<div class="form" id="continue_to_3_button" style="display:none;">
+		<div class="h_20"></div>
+		<div class="form_item for_button">
+  			<input type="button" class="button light" value="Pokračovat" onclick="scroll_to('contact_form_setting');"> 
+  		</div>
+  	</div>
+  	
+  	<hr class="wide">
+  </div>
+  
+  <div class="content steps step_3" id="contact_form_setting" style="display:none;">
+  	<h2>
+  		Kontaktní údaje
+  	</h2>
+  	<p class="desc">
+	  Ut nec interdum quam. Suspendisse et metus tincidunt sapien dignissim varius. Fusce viverra efficitur feugiat. Proin vel congue augue, non molestie erat.
+  	</p>
+  	
+  	<div class="form">
+		<div class="form_subcontent" id="login_form_content">
+				<div class="status_info err" id="login_err" style="display:none;">
+		<p>
+			Špatné jméno nebo heslo
+		</p>
+	</div>
+	
+	<div class="form_item">
+  		<div class="check_container">
+  			<label class="check_label" for="label_for_login_form">
+  				<strong>Už u nás máte registraci?</strong>
+  			</label>  			
+  			<input type="checkbox" id="label_for_login_form" onClick="update_login_form_show(this);">
+  			<div class="clear"></div>
+  		</div>
+  	</div>
+  	
+	<div class="form_subcontent" id="login_form_subcontent" style="display:none;">
+		<div class="form_item w_50">
+			<span class="input_label">Email *</span>
+			<input type="text" class="input_text v_necessary v_email v_hide" name="login_email" id="login_email">
+		</div>
+		<div class="form_item w_50">
+			<span class="input_label">Heslo *</span>
+			<input type="password" class="input_text v_necessary v_hide" name="login_password" id="login_password">
+		</div>
+		
+		<div class="form_item">
+  			<div class="agree_box">
+  				<input type="checkbox" name="login_keep_login" id="login_keep_login" value="Y">
+  				<p>
+  					Zůstat přihlášený
+  				</p>
+  				<div class="clear"></div>
+  			</div>
+  		</div>
+	
+		<div class="form_item for_button">
+			<input type="button" class="button light" value="Přihlásit se" onClick="login_user('login_email','login_password','login_keep_login','form');">
+		</div>
+	</div>
+		</div>
+			
+	  	<hr>
+	  		
+	  	<div class="form_subcontent" id="user_data_form_content">
+			<div class="form_item w_50">
+	<span class="input_label">Jméno *</span>
+	<input type="text" class="input_text v_necessary" name="o_name" value="">
+</div>
+<div class="form_item w_50">
+	<span class="input_label">Příjmení *</span>
+	<input type="text" class="input_text v_necessary" name="o_surname" value="">
+</div>
+<div class="form_item w_50">
+	<span class="input_label">Email *</span>
+	<input type="text" class="input_text v_necessary v_email" name="o_email" value=""  id="user_data_email" onChange="check_email_registered($(this).val());">
+</div>
+<div class="form_item w_50">
+	<span class="input_label">Telefon *</span>
+	<input type="text" class="input_text v_necessary v_phone" name="o_phone" value="">
+</div>
+<div class="sep h_20"></div>
+<div class="form_item">
+	<span class="input_label">Adresa *</span>
+	<input type="text" class="input_text v_necessary" name="o_address" value="">
+</div>
+<div class="form_item">
+	<span class="input_label">Poznámka k adrese</span>
+	<input type="text" class="input_text" name="o_address_note" placeholder="např. jméno na zvonku, patro, atd..." value="">
+</div>
+<div class="form_item w_66">
+	<span class="input_label">Město *</span>
+	<input type="text" class="input_text v_necessary" name="o_town" value="">
+</div>
+<div class="form_item w_33">
+	<span class="input_label">PSČ *</span>
+	<input type="text" class="input_text v_necessary v_zipcode" name="o_zip_code" value="" id="location_zip_code" onChange="check_location_zip_code(this);">
+</div>
+
+	<div class="agree_box" id="save_user_agree_box">
+		<input type="checkbox" value="Y" name="remember_me" onClick="update_save_password_form(this);">
+		<p>
+			Zapamatovat si mě pro příště
+		</p>
+		<div class="clear"></div>
+	</div>
+	<div class="form_subcontent" id="set_password_form" style="display:none;">
+		<p class="info">
+			Zadejte heslo, kterým se příště přihlásíte a kontaktní údaje se automaticky vyplní
+		</p>
+		<div class="form_item w_50">
+			<span class="input_label">Heslo *</span>
+			<input type="password" class="input_text v_necessary v_hide" name="s_password">
+		</div>
+		<div class="form_item w_50">
+			<span class="input_label">Heslo znovu *</span>
+			<input type="password" class="input_text v_necessary v_hide v_repeat" name="s_password_repeat">
+		</div>
+		<div class="form_item">
+  			<div class="agree_box">
+  				<input type="checkbox" name="s_keep_login" value="Y">
+  				<p>
+  					Zůstat přihlášený
+  				</p>
+  				<div class="clear"></div>
+  			</div>
+  		</div>
+	</div>
+
+<hr>
+<div class="form_item">
+	<div class="check_container">
+		<label class="check_label" for="label_o_same_invoice_address">
+			<strong>Fakturační adresa je stejná</strong>
+		</label>  			
+		<input type="checkbox" value="Y" name="o_same_invoice_address" id="label_o_same_invoice_address" onClick="update_invoice_address_form(this);" checked >
+		<div class="clear"></div>
+	</div>
+</div>
+
+<div class="form_subcontent" id="invoice_address_form" style="display:none;">
+	<div class="form_item w_50">
+  		<div class="check_container">
+  			<label class="check_label" for="label_i_invoice_type_person">
+  				<strong>Fyzická osoba</strong>
+  			</label>  			
+  			<input type="radio" name="i_invoice_type" id="label_i_invoice_type_person" value="person" checked  onClick="update_invoice_address_form_type('person');">
+  			<div class="clear"></div>
+  		</div>
+  	</div>
+  	<div class="form_item w_50">
+  		<div class="check_container">
+  			<label class="check_label" for="label_i_invoice_type_firm">
+  				<strong>Právnická osoba</strong>
+  			</label>  			
+  			<input type="radio" name="i_invoice_type" id="label_i_invoice_type_firm" value="firm"  onClick="update_invoice_address_form_type('firm');">
+  			<div class="clear"></div>
+  		</div>
+  	</div>
+
+	<div id="invoice_for_person" class="form_subcontent special_invoice_form" >
+		<div class="form_item w_50">
+			<span class="input_label">Jméno *</span>
+			<input type="text" class="input_text v_necessary v_hide" name="i_invoice_name" value="">
+		</div>
+		<div class="form_item w_50">
+			<span class="input_label">Příjmení *</span>
+			<input type="text" class="input_text v_necessary v_hide" name="i_invoice_surname" value="">
+		</div>
+	</div>
+	<div id="invoice_for_firm" class="form_subcontent special_invoice_form" style="display:none;">
+		<div class="form_item">
+			<span class="input_label">Firma *</span>
+			<input type="text" class="input_text v_necessary v_hide" name="i_invoice_firm_name" value="">
+		</div>
+		<div class="form_item w_50">
+			<span class="input_label">IČ *</span>
+			<input type="text" class="input_text v_necessary v_hide" name="i_invoice_ic" value="">
+		</div>
+		<div class="form_item w_50">
+			<span class="input_label">DIČ</span>
+			<input type="text" class="input_text" name="i_invoice_dic" value="">
+		</div>
+	</div>
+	<div class="sep h_20"></div>
+	<div class="form_item">
+		<span class="input_label">Adresa *</span>
+		<input type="text" class="input_text v_necessary v_hide" name="i_invoice_address" value="">
+	</div>
+	<div class="form_item w_66">
+		<span class="input_label">Město *</span>
+		<input type="text" class="input_text v_necessary v_hide" name="i_invoice_town" value="">
+	</div>
+	<div class="form_item w_33">
+		<span class="input_label">PSČ *</span>
+		<input type="text" class="input_text v_necessary v_hide" name="i_invoice_zip_code" value="">
+	</div>
+</div>
+
+		</div>
+	  	
+	  	<hr>
+	  	
+	  	<div class="form_item">
+  			<span class="input_label">Poznámka k objednávce</span>
+  			<textarea name="o_note" class="input_text" placeholder="chcete nám něco sdělit, máte nějaké speciální požadavky?"></textarea>
+  		</div>
+  		
+  		<div class="form_item">
+  			<div class="agree_box">
+  				<input type="checkbox" class="v_agree v_parent">
+  				<p>
+  					Souhlasím s <a href="download/Komforties-obchodni-podminky.pdf" target="_blank">obchodním podmínkami</a>
+  				</p>
+  				<div class="clear"></div>
+  			</div>
+  			<div class="agree_box">
+  				<input type="checkbox" name="o_gdpr_agree" value="Y">
+  				<p>
+  					Chci dostávat pravidelné informace o nových službách
+  				</p>
+  				<div class="clear"></div>
+  			</div>
+  		</div>
+  		
+  		<div class="form_item for_button">
+  			<input type="submit" value="Uložit a přejít k platbě" class="button green">
+  		</div>
+  	</div>
+  	
+  	<hr>
+  </div>
+  
+  </form>
+  
+  
+  <div class="for_footer">
+  	<div class="footer">
+  		<div class="left_content">
+  						<strong>Nikol Ulrychová</strong><br>
+			Fingerova 2182/7<br>
+			155 00 Praha 5<br>
+			IČ: 09126911<br>
+			<br>
+			<a href="mailto:info@komforties.cz">info@komforties.cz</a><br>
+			<a href="tel:+420607011778">+420 607 011 778</a>, <a href="tel:+420725373983">+420 725 373  983</a>
+  		</div>
+  		<div class="right_content">
+  			<div class="social">
+  				<a href="https://www.facebook.com/Komforties" class="fb" target="_blank"></a>
+  				<a href="https://www.instagram.com/komforties.cz" class="ig" target="_blank"></a>
+  				<a href="mailto:info@komforties.cz" class="mail"></a>
+  			</div>
+  			<div class="clear"></div>
+  			<ul>
+  				<li>
+  					<a href="download/Komforties-obchodni-podminky.pdf" target="_blank">Obchodní podmínky</a>
+  				</li>
+  				<li>
+					<a href="download/Komforties-GDPR.pdf" target="_blank">Ochrana osobních údajů</a>
+				</li>
+				<li>
+					<a href="download/Komforties-reklamacni-rad.pdf" target="_blank">Reklamační řád</a>
+				</li>
+				<li>
+					<a href="index.html#">Cookies</a>
+				</li>
+			</ul>
+  		</div>
+  		<div class="clear"></div>
+  		
+  		<div class="copy">&copy; 2025, komforties.cz</div>
+  	</div>
+</div>
+  
+  <div class="for_summary" id="price_summary">
+  	<div class="summary">
+  		<div class="left_content">
+  			Celkem za objednané služby
+		</div>
+  		<div class="right_content" id="service_price_summary">
+  			<strong class="price">2 500 Kč</strong>
+  			<span class="hours">6 hodin</span>
+		</div>
+  	</div>
+  </div>
+  
+  <div class="lightbox" id="lb_location_confirm">
+						<div class="lightbox_bg">
+							<div class="lightbox_for_content">
+								
+								<div class="lightbox_content set_width" style="max-width:400px;">
+										<h2>Jste z Prahy?</h2>
+		<div class="status_info">
+			<p>
+				Upozorňujeme, že naše služby jsou zatím dostupné pouze v Praze.
+			</p>
+		</div>
+		
+		<div class="for_buttons">
+			<input type="button" class="button" value="Beru na vědomí" onClick="save_location_confirm('Y');">
+		</div>
+	
+								</div>
+							</div>
+						</div>
+					</div>	
+	<div class="lightbox" id="lb_date_select">
+						<div class="lightbox_bg">
+							<div class="lightbox_for_content">
+								<span class="close" onClick="hide_lightbox();">✖</span>
+								<div class="lightbox_content set_width" style="max-width:700px;">
+									<h2>Vyberte datum a čas</h2>
+	
+	<a href="index.html#" class="show_date_select_help" onClick="return update_date_select_help_show();">zobrazit/skrýt nápovědu</a>
+	
+	<div class="date_select_help" id="date_select_help">
+		<div class="clear h_10"></div>
+		<div class="help_row">
+			<div class="point" style="background:#8cd47e;">
+			</div>
+			<p>
+				Dostatek pracovníků má v tomto čase volno
+			</p>
+			<div class="clear"></div>
+		</div>
+		<div class="help_row">
+			<div class="point" style="background:#f8d66d;">
+			</div>
+			<p>
+				Většina pracovníků už nemá v tomto čase volno
+			</p>
+			<div class="clear"></div>
+		</div>
+		<div class="help_row">
+			<div class="point" style="background:#ff6961;">
+			</div>
+			<p>
+				Žádný pracovník nemá v tomto čase volno
+			</p>
+			<div class="clear"></div>
+		</div>
+		<div class="help_row">
+			<div class="point" style="background:#dadada;">
+			</div>
+			<p>
+				Tento čas není možné zvolit
+			</p>
+			<div class="clear"></div>
+		</div>
+		<div class="help_row">
+			<div class="point same_preferred" style="background:#e6e6e6;">
+			</div>
+			<p>
+				Preferovaný pracovník nemá v tomto čase volno
+			</p>
+			<div class="clear"></div>
+		</div>
+	</div>
+	
+	<div class="clear h_10"></div>
+	
+	<div id="date_select_main_content"></div>
+	
+	<div class="for_buttons">
+		<input type="button" class="button light left" value="Zrušit" onClick="hide_lightbox();">
+		<input type="button" class="button right" value="Potvrdit výběr" onClick="save_date_select();">
+		<div class="clear"></div>
+	</div>
+
+								</div>
+							</div>
+						</div>
+					</div>	
+	<div class="lightbox" id="lb_clear_date_select_info">
+						<div class="lightbox_bg">
+							<div class="lightbox_for_content">
+								<span class="close" onClick="hide_lightbox();">✖</span>
+								<div class="lightbox_content set_width" style="max-width:600px;">
+										<h2>Došlo ke změně</h2>
+		<div class="status_info">
+			<p>
+				Protože jste změnily nastavení úklidu, je nutné znovu vybrat termín úklidu.
+			</p>
+		</div>
+		
+		<div class="for_buttons">
+			<input type="button" class="button light" value="Ok" onClick="hide_lightbox();">
+		</div>		
+	
+								</div>
+							</div>
+						</div>
+					</div>	
+	<div class="lightbox" id="lb_location_zip_code_fail">
+						<div class="lightbox_bg">
+							<div class="lightbox_for_content">
+								
+								<div class="lightbox_content set_width" style="max-width:700px;">
+										<h2>PSČ není pražské</h2>
+		<div class="status_info err">
+			<p>
+				Služby jsou zatím dostupné pouze v Praze, zadejte prosím pražskou adresu
+			</p>
+		</div>
+		
+		<div class="for_buttons">
+			<input type="button" class="button" value="OK" onClick="repare_location_zip_code();">
+		</div>		
+	
+								</div>
+							</div>
+						</div>
+					</div>	
+	<div class="lightbox" id="lb_email_registered_info">
+						<div class="lightbox_bg">
+							<div class="lightbox_for_content">
+								<span class="close" onClick="hide_lightbox();">✖</span>
+								<div class="lightbox_content set_width" style="max-width:500px;">
+										<h2>Přihlašte se</h2>
+		
+		<p>
+			Tento mail má u nás registraci.<br>
+			Přihlašte se a kontaktní údaje se automaticky vyplní
+		</p>
+		
+		<div class="status_info err" id="l_login_err" style="display:none;">
+			<p>
+				Špatné jméno nebo heslo
+			</p>
+		</div>
+		
+		<div class="h_20"></div>
+		
+		<div class="form">
+			<div class="form_item">
+				<span class="input_label">Heslo</span>
+				<input type="password" class="input_text" name="l_login_password" id="l_login_password">
+			</div>
+		</div>
+		
+		<div class="for_buttons">
+			<input type="button" class="button light left" value="Nepřihlašovat" onClick="hide_lightbox();">
+			<input type="button" class="button right" value="Přihlásit se" onclick="login_user('user_data_email','l_login_password','lightbox');">
+		</div>
+	
+								</div>
+							</div>
+						</div>
+					</div>
+  </body>
+</html>

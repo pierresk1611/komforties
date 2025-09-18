@@ -1,0 +1,83 @@
+/* CSS Document */
+.content.inner {
+	max-width:800px;
+	margin:auto;
+}
+
+.content.inner h1 {
+	font-family: "Playfair Display", serif;
+    font-size: 42px;
+    color: var(--main_gray);
+    font-weight: 500;
+    padding-top: 40px;
+    padding-bottom: 20px;
+}
+
+.content.inner h2 {
+	font-family: "Inter", sans-serif;
+    font-size: 24px;
+    color: var(--main_brown);
+    font-weight: 500;
+    padding-bottom: 20px;
+    padding-top:10px;
+    max-width: 500px;
+    margin: auto;
+}
+
+.content.inner p {
+    color: var(--main_gray);
+    font-size: 16px;
+    line-height: 24px;
+    padding-bottom: 25px;
+    text-align:left;
+}
+
+.content.inner .status_info p {
+	text-align:center;
+	padding-bottom:15px;
+}
+
+.content.inner strong {
+	font-weight:600;
+}
+
+.content.inner a {
+	color: var(--main_brown);
+}
+
+.content.inner ul {
+	font-size: 16px;
+    line-height: 24px;
+    color: var(--main_gray);
+    text-align:left;
+    padding-left:20px;
+    padding-bottom: 25px;
+    list-style-type: none;
+}
+
+.content.inner ul li {
+	position:relative;
+}
+
+.content.inner ul li:before {
+	width:6px;
+	height:6px;
+	border-radius:4px;
+	content:'';
+	position:absolute;
+	left:-20px;
+	top:9px;
+	background:var(--main_green);
+}
+
+.content.inner .contact_left {
+	float:left;
+	width:200px;
+}
+
+.content.inner .contact_right {
+	float:right;
+	width:calc(100% - 220px);
+	padding-left:19px;
+	border-left:1px solid var(--borders);
+}

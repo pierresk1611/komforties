@@ -1,0 +1,248 @@
+// JavaScript Document
+function init_validation()
+{
+	/*$('input.v_necessary, textarea.v_necessary').each(function() {
+		add_validation_info(this,$(this).attr('name'),$(this).attr('alt'),false);
+	});*/
+}
+
+function verify_input_name(input_name)
+{
+	if (input_name.substring(input_name.length-2)=='[]')
+	{
+		return input_name.substring(0,input_name.length-2);
+	}
+	return input_name;
+}
+
+function check_email(email) 
+{
+	var filter = /^([a-zA-Z0-9_\.\-\+])+\@(([a-zA-Z0-9\-\+])+\.)+([a-zA-Z0-9]{2,4})+$/;
+	return filter.test(email);
+}
+
+function check_phone(phone)
+{
+	var filter = /^((\+|00)(420|421))? ?\d{3} ?\d{3} ?\d{3}$/;
+	return filter.test(phone);
+}
+
+function check_mobile(mobile)
+{
+	var filter = /^((\+|00)420)? ?(6|7)\d{2} ?\d{3} ?\d{3}$/;
+	return filter.test(mobile);
+}
+
+function check_number(number,input)
+{
+	var filter = /^\-?([0-9])+$/;
+	if (filter.test(number))
+	{
+		if (($(input).is("[max]")) && (parseInt(number)>parseInt($(input).attr('max'))))
+		{
+			return false;
+		}
+		if (($(input).is("[min]")) && (parseInt(number)<parseInt($(input).attr('min'))))
+		{
+			return false;
+		}
+		
+		return true;
+	}
+	return false;
+}
+
+function check_zip_code(zip_code)
+{
+	var filter = /^([0-9 ]{5,6})$/;
+	return filter.test(zip_code);
+}
+
+function check_hour(hour)
+{
+	var filter = /^([0-9]{1,2}:[0-9]{1,2})$/;
+	if (filter.test(hour))
+	{
+		hour_tiles=hour.split(':');
+		return ((hour_tiles[0]<24) && (hour_tiles[1]<60))
+	}
+	return false;
+}
+
+function check_ico(ico)
+{
+	ico=ico.replace(/ /g,'');
+	
+	if (ico.length!=8)
+	{
+		return false;
+	}
+
+	control=(ico.charAt(0)*8+ico.charAt(1)*7+ico.charAt(2)*6+ico.charAt(3)*5+ico.charAt(4)*4+ico.charAt(5)*3+ico.charAt(6)*2)%11;
+	
+	return (((control==0 || control==10) && (ico.charAt(7)==1)) || (control==1 && (ico.charAt(7)==0)) || ((11-control)==ico.charAt(7)));
+}
+
+function validate_password(password_name_1,password_name_2)
+{
+	if ($('input[name="'+password_name_1+'"]').val() && ($('input[name="'+password_name_1+'"]').val()!=$('input[name="'+password_name_2+'"]').val()))
+	{
+		show_validation_info($('input[name="'+password_name_2+'"]').attr('name'),'Zadaná hesla nejsou stejná',false,true);
+		return false;
+	}
+	else
+	{
+		remove_validation_info($('input[name="'+password_name_2+'"]').attr('name'));
+		return true;
+	}
+}
+
+function validate_form(form_id,scroll_top)
+{
+	var result=true;
+	$('#'+form_id+' input, #'+form_id+' textarea, #'+form_id+' select').each(function (){
+		if ($(this).hasClass('v_necessary') || $(this).hasClass('v_number') || $(this).hasClass('v_phone') || $(this).hasClass('v_mobile') || $(this).hasClass('v_email') || $(this).hasClass('v_zipcode') || $(this).hasClass('v_repeat') || $(this).hasClass('v_hour') || $(this).hasClass('v_ico') || $(this).hasClass('v_agree'))
+		{
+			if (!($(this).hasClass('v_hide')))
+			{
+				if (!(validate_input(this)))
+				{
+					$(this).unbind('change');
+					$(this).bind('change',function() {
+						if (validate_input(this))
+						{
+							if ($(this).hasClass('v_parent'))
+							{
+								$(this).parent().removeClass('v_err');
+							}
+							else
+							{
+								$(this).removeClass('v_err');
+							}
+						}
+						else
+						{
+							if ($(this).hasClass('v_parent'))
+							{
+								$(this).parent().addClass('v_err');
+							}
+							else
+							{
+								$(this).addClass('v_err');
+							}
+						}
+					});
+					if ($(this).hasClass('v_parent'))
+					{
+						$(this).parent().addClass('v_err');
+					}
+					else
+					{
+						$(this).addClass('v_err');
+					}
+					
+					result=false;
+				}
+				else
+				{
+					if ($(this).hasClass('v_parent'))
+					{
+						$(this).parent().removeClass('v_err');
+					}
+					else
+					{
+						$(this).removeClass('v_err');
+					}
+				}
+			}
+		}
+		
+	});
+	
+	if (!result)
+	{
+		$('#validate_err_message').show();
+	}
+	
+	return result;
+}
+
+function validate_input(input)
+{
+	if ($(input).hasClass('v_necessary') && $.trim($(input).val())=='')
+	{
+		return false;
+	}
+	else if (($(input).hasClass('v_email')) && ($(input).val()) && (!(check_email($(input).val()))))
+	{
+		return false;
+	}
+	else if (($(input).hasClass('v_phone')) && ($(input).val()) && (!(check_phone($(input).val()))))
+	{
+		return false;
+	}
+	else if (($(input).hasClass('v_hour')) && ($(input).val()) && (!(check_hour($(input).val()))))
+	{
+		return false;
+	}
+	else if (($(input).hasClass('v_ico')) && ($(input).val()) && (!(check_ico($(input).val()))))
+	{
+		return false;
+	}
+	else if (($(input).hasClass('v_mobile')) && ($(input).val()) && (!(check_mobile($(input).val()))))
+	{
+		return false;
+	}
+	else if (($(input).hasClass('v_repeat')) && ($(input).val()) && (!(validate_repeat($(input).attr('name').substr(0,$(input).attr('name').length-7),$(input).attr('name')))))
+	{
+		return false;
+	}
+	else if (($(input).hasClass('v_number')) && ($(input).val()) && (!(check_number($(input).val(),input))))
+	{
+		return false;
+	}
+	else if (($(input).hasClass('v_zipcode')) && ($(input).val()) && (!(check_zip_code($(input).val()))))
+	{
+		return false;
+	}
+	else if (($(input).hasClass('v_date')) && ($(input).val()) && (!(check_date($(input).val()))))
+	{
+		return false;
+	}
+	else if (($(input).hasClass('v_agree')) && (!$(input).is(':checked')))
+	{
+		return false;
+	}
+	return true;
+}
+
+function validate_repeat(name_1,name_2)
+{
+	return (!($('input[name="'+name_2+'"]').val() && ($('input[name="'+name_1+'"]').val()!=$('input[name="'+name_2+'"]').val())))
+}
+
+function check_date(dateString)
+{
+    // First check for the pattern
+    if(!/^\d{1,2}\.\d{1,2}\.\d{4}$/.test(dateString))
+        return false;
+
+    // Parse the date parts to integers
+    var parts = dateString.split(".");
+    var day = parseInt(parts[0], 10);
+    var month = parseInt(parts[1], 10);
+    var year = parseInt(parts[2], 10);
+
+    // Check the ranges of month and year
+    if(year < 1000 || year > 3000 || month == 0 || month > 12)
+        return false;
+
+    var monthLength = [ 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 ];
+
+    // Adjust for leap years
+    if(year % 400 == 0 || (year % 100 != 0 && year % 4 == 0))
+        monthLength[1] = 29;
+
+    // Check the range of the day
+    return day > 0 && day <= monthLength[month - 1];
+};

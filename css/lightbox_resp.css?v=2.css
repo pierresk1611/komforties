@@ -1,0 +1,9 @@
+/* CSS Document */
+@media screen and (max-width: 540px) {
+	body {}
+	
+	.lightbox .lightbox_content .for_buttons .button {
+		width:300px;
+	}
+	
+}
